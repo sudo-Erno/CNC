@@ -1,0 +1,39 @@
+Part,Qty,Description,Material
+Profile_4080_L750,4,"MISUMI HFS8-4080-750 (base sides, Y rail beams)",6061-T6 (SS)
+Profile_4080_L560,4,MISUMI HFS8-4080-560 (base cross members),6061-T6 (SS)
+Profile_8080_L235,2,MISUMI HFS8-8080-235 (gantry uprights),6061-T6 (SS)
+Profile_80160_L640,1,MISUMI HFS8-80160-640 (gantry beam),6061-T6 (SS)
+GantrySidePlate_12,2,"6061 plate 12 mm, 160x475, gantry side",6061-T6 (SS)
+HGR20_L690,2,HIWIN HGR20 rail L690 (Y),Plain Carbon Steel
+HGR20_L540,2,HIWIN HGR20 rail L540 (X),Plain Carbon Steel
+HGR15_L300,2,HIWIN HGR15 rail L300 (Z),Plain Carbon Steel
+HGW20CC,4,HIWIN HGW20CC flanged block (Y),Plain Carbon Steel
+HGH20CA,4,HIWIN HGH20CA block (X),Plain Carbon Steel
+HGH15CA,4,HIWIN HGH15CA block (Z),Plain Carbon Steel
+SFU1605_Y,1,"Ball screw SFU1605 (TBI SFU01605-4), BK12/BF12 ends (Y)",Plain Carbon Steel
+SFU1605_X,1,"Ball screw SFU1605 C7, BK12/BF12 ends (X)",Plain Carbon Steel
+SFU1605_Z,1,"Ball screw SFU1605 C7, BK12/BF12 ends (Z)",Plain Carbon Steel
+SFU1605_Nut,3,"TBI SFU01605-4 ball nut, flange D48 flats 40, L45",Plain Carbon Steel
+BK12,3,BK12 fixed-side support unit (dims NOT verified),Plain Carbon Steel
+BF12,3,BF12 floating-side support unit,Plain Carbon Steel
+SupportSpacer,3,"6061 plate 10 mm, 40x100, BF12 spacer",6061-T6 (SS)
+MotorBracket,3,"6061 machined L bracket, BK12 + NEMA23",6061-T6 (SS)
+JawCoupler_8x10,3,"Jaw coupler D25 L30, 8 mm x 10 mm",purchased
+NEMA23_CL,3,"NEMA23 closed-loop 2.2 Nm, 8 mm shaft + CL57T driver",purchased
+TablePlate,1,"6061 plate 15 mm, 380x380, M6 grid 50 mm",6061-T6 (SS)
+YNutBlock,1,"6061 nut block, Y",6061-T6 (SS)
+XNutBlock,1,"6061 nut block, X",6061-T6 (SS)
+ZNutBlock,1,"6061 nut block, Z",6061-T6 (SS)
+XCarriagePlate,1,"6061 plate 20 mm, X carriage",6061-T6 (SS)
+ZPlate,1,"6061 plate 20 mm, Z slide",6061-T6 (SS)
+ZCarriageRiser,2,"6061 bar 34x40, Z carriage riser",6061-T6 (SS)
+SpindleClamp,2,6061 spindle clamp D65 (2 per spindle),6061-T6 (SS)
+Spindle_1k5W,1,"1.5 kW water-cooled spindle D65, ER11 + VFD",purchased
+Spoilboard,1,"MDF 18 mm, 380x380, 9 x M6 counterbored (sacrificial)",purchased
+ISO4762_M4x40,16,Socket head cap screw ISO 4762 M4x40 12.9,Alloy Steel
+ISO4762_M6x25,6,Socket head cap screw ISO 4762 M6x25 12.9,Alloy Steel
+ISO4762_M5x20,34,Socket head cap screw ISO 4762 M5x20 12.9,Alloy Steel
+ISO4762_M6x20,41,Socket head cap screw ISO 4762 M6x20 12.9,Alloy Steel
+ISO4762_M6x30,14,Socket head cap screw ISO 4762 M6x30 12.9,Alloy Steel
+ISO4762_M6x60,4,Socket head cap screw ISO 4762 M6x60 12.9,Alloy Steel
+ISO4762_M8x30,16,Socket head cap screw ISO 4762 M8x30 12.9,Alloy Steel

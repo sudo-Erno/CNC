@@ -1,0 +1,1556 @@
+{
+ "ok": true,
+ "path": "f4a679e7-8211-566c-b59e-91a13d3dbb4e",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "969939 degrees of freedom: expect a slow solve; small features (thin walls, fillets, chamfers) set the mesh here (elements down to 0.65 mm), so a larger mesh.size_mm won't help much",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved Gantry of f4a679e7-8211-566c-b59e-91a13d3dbb4e: weakest part 'Z_Spindle', peak 6.3806 MPa, safety factor 83.258",
+ "measurements": {
+  "max_von_mises_MPa": 6.3806,
+  "max_von_mises_gauss_MPa": 6.1958,
+  "max_von_mises_at_mm": [
+   -75.0,
+   80.0,
+   374.3
+  ],
+  "yield_MPa": 250.0,
+  "max_displacement_mm": 0.042897,
+  "max_displacement_at_mm": [
+   0.677,
+   -32.493,
+   205.0
+  ],
+  "applied_force_N": [
+   0.0,
+   200.0,
+   0.0
+  ],
+  "reaction_force_N": [
+   -0.0,
+   -200.0,
+   0.0
+  ],
+  "deformation_scale": 1400.0,
+  "safety_factor": 83.258,
+  "weakest_part": "Z_Spindle",
+  "weakest_part_peak_MPa": 3.0027,
+  "weakest_part_peak_at_mm": [
+   0.046,
+   9.5,
+   202.0
+  ],
+  "parts": [
+   {
+    "ref": "Base_SideRail_L",
+    "name": "Base_SideRail_L",
+    "material": "A6N01SS-T5 (MISUMI HFS8)",
+    "yield_MPa": 205.0,
+    "peak_MPa": 1.7844,
+    "peak_gauss_MPa": 1.6407,
+    "peak_at_mm": [
+     -280.0,
+     263.0,
+     80.0
+    ],
+    "safety_factor": 114.882,
+    "max_displacement_mm": 0.00094
+   },
+   {
+    "ref": "Base_SideRail_R",
+    "name": "Base_SideRail_R",
+    "material": "A6N01SS-T5 (MISUMI HFS8)",
+    "yield_MPa": 205.0,
+    "peak_MPa": 1.4748,
+    "peak_gauss_MPa": 1.4064,
+    "peak_at_mm": [
+     280.0,
+     183.0,
+     80.0
+    ],
+    "safety_factor": 139.001,
+    "max_displacement_mm": 0.000825
+   },
+   {
+    "ref": "Gantry_Upright_L",
+    "name": "Gantry_Upright_L",
+    "material": "A6N01SS-T5 (MISUMI HFS8)",
+    "yield_MPa": 205.0,
+    "peak_MPa": 1.8836,
+    "peak_gauss_MPa": 1.7896,
+    "peak_at_mm": [
+     -280.0,
+     263.0,
+     80.0
+    ],
+    "safety_factor": 108.831,
+    "max_displacement_mm": 0.004611
+   },
+   {
+    "ref": "Gantry_SidePlate_L",
+    "name": "Gantry_SidePlate_L",
+    "material": "6061-T6",
+    "yield_MPa": 276.0,
+    "peak_MPa": 0.5575,
+    "peak_gauss_MPa": 0.3919,
+    "peak_at_mm": [
+     -320.0,
+     303.0,
+     0.0
+    ],
+    "safety_factor": 495.097,
+    "max_displacement_mm": 0.003127
+   },
+   {
+    "ref": "Gantry_Upright_R",
+    "name": "Gantry_Upright_R",
+    "material": "A6N01SS-T5 (MISUMI HFS8)",
+    "yield_MPa": 205.0,
+    "peak_MPa": 1.9833,
+    "peak_gauss_MPa": 1.9529,
+    "peak_at_mm": [
+     276.954,
+     263.0,
+     80.0
+    ],
+    "safety_factor": 103.361,
+    "max_displacement_mm": 0.004575
+   },
+   {
+    "ref": "Gantry_SidePlate_R",
+    "name": "Gantry_SidePlate_R",
+    "material": "6061-T6",
+    "yield_MPa": 276.0,
+    "peak_MPa": 0.4672,
+    "peak_gauss_MPa": 0.3707,
+    "peak_at_mm": [
+     320.0,
+     303.0,
+     0.0
+    ],
+    "safety_factor": 590.785,
+    "max_displacement_mm": 0.003034
+   },
+   {
+    "ref": "Gantry_Beam",
+    "name": "Gantry_Beam",
+    "material": "A6N01SS-T5 (MISUMI HFS8)",
+    "yield_MPa": 205.0,
+    "peak_MPa": 2.2734,
+    "peak_gauss_MPa": 2.0765,
+    "peak_at_mm": [
+     92.893,
+     188.748,
+     333.408
+    ],
+    "safety_factor": 90.174,
+    "max_displacement_mm": 0.009509
+   },
+   {
+    "ref": "X_Rail_1",
+    "name": "X_Rail_1",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 5.6724,
+    "peak_gauss_MPa": 5.3091,
+    "peak_at_mm": [
+     117.625,
+     165.5,
+     340.886
+    ],
+    "safety_factor": 104.012,
+    "max_displacement_mm": 0.009254
+   },
+   {
+    "ref": "X_Carriage_11",
+    "name": "X_Carriage_11",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 2.2602,
+    "peak_gauss_MPa": 1.6793,
+    "peak_at_mm": [
+     -98.75,
+     165.5,
+     344.915
+    ],
+    "safety_factor": 261.044,
+    "max_displacement_mm": 0.010467
+   },
+   {
+    "ref": "X_Carriage_12",
+    "name": "X_Carriage_12",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 2.5754,
+    "peak_gauss_MPa": 2.0639,
+    "peak_at_mm": [
+     98.75,
+     165.5,
+     340.018
+    ],
+    "safety_factor": 229.092,
+    "max_displacement_mm": 0.010483
+   },
+   {
+    "ref": "X_Rail_2",
+    "name": "X_Rail_2",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 2.6886,
+    "peak_gauss_MPa": 2.3886,
+    "peak_at_mm": [
+     -117.625,
+     165.5,
+     449.114
+    ],
+    "safety_factor": 219.441,
+    "max_displacement_mm": 0.002344
+   },
+   {
+    "ref": "X_Carriage_21",
+    "name": "X_Carriage_21",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 1.6112,
+    "peak_gauss_MPa": 1.2405,
+    "peak_at_mm": [
+     -81.863,
+     153.0,
+     467.0
+    ],
+    "safety_factor": 366.182,
+    "max_displacement_mm": 0.003953
+   },
+   {
+    "ref": "X_Carriage_22",
+    "name": "X_Carriage_22",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 1.5482,
+    "peak_gauss_MPa": 1.2597,
+    "peak_at_mm": [
+     98.75,
+     178.4,
+     435.0
+    ],
+    "safety_factor": 381.089,
+    "max_displacement_mm": 0.003952
+   },
+   {
+    "ref": "X_CarriagePlate",
+    "name": "X_CarriagePlate",
+    "material": "6061-T6",
+    "yield_MPa": 276.0,
+    "peak_MPa": 1.1123,
+    "peak_gauss_MPa": 1.2051,
+    "peak_at_mm": [
+     -81.432,
+     133.0,
+     370.0
+    ],
+    "safety_factor": 248.132,
+    "max_displacement_mm": 0.025327
+   },
+   {
+    "ref": "Z_Riser_L",
+    "name": "Z_Riser_L",
+    "material": "6061-T6",
+    "yield_MPa": 276.0,
+    "peak_MPa": 1.1941,
+    "peak_gauss_MPa": 0.9292,
+    "peak_at_mm": [
+     -58.0,
+     133.0,
+     370.0
+    ],
+    "safety_factor": 231.139,
+    "max_displacement_mm": 0.013753
+   },
+   {
+    "ref": "Z_Carriage_L1",
+    "name": "Z_Carriage_L1",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 6.3806,
+    "peak_gauss_MPa": 4.8461,
+    "peak_at_mm": [
+     -75.0,
+     80.0,
+     374.3
+    ],
+    "safety_factor": 92.468,
+    "max_displacement_mm": 0.012361
+   },
+   {
+    "ref": "Z_Carriage_L2",
+    "name": "Z_Carriage_L2",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 0.7903,
+    "peak_gauss_MPa": 0.6705,
+    "peak_at_mm": [
+     -58.0,
+     93.0,
+     474.3
+    ],
+    "safety_factor": 746.523,
+    "max_displacement_mm": 0.015037
+   },
+   {
+    "ref": "Z_Rail_L",
+    "name": "Z_Rail_L",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 5.517,
+    "peak_gauss_MPa": 5.5372,
+    "peak_at_mm": [
+     -71.31,
+     80.0,
+     345.67
+    ],
+    "safety_factor": 106.942,
+    "max_displacement_mm": 0.027307
+   },
+   {
+    "ref": "Z_Riser_R",
+    "name": "Z_Riser_R",
+    "material": "6061-T6",
+    "yield_MPa": 276.0,
+    "peak_MPa": 1.2912,
+    "peak_gauss_MPa": 0.9587,
+    "peak_at_mm": [
+     92.0,
+     133.0,
+     370.0
+    ],
+    "safety_factor": 213.762,
+    "max_displacement_mm": 0.013751
+   },
+   {
+    "ref": "Z_Carriage_R1",
+    "name": "Z_Carriage_R1",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 3.6781,
+    "peak_gauss_MPa": 3.1029,
+    "peak_at_mm": [
+     75.0,
+     80.0,
+     374.3
+    ],
+    "safety_factor": 160.408,
+    "max_displacement_mm": 0.012362
+   },
+   {
+    "ref": "Z_Carriage_R2",
+    "name": "Z_Carriage_R2",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 1.1399,
+    "peak_gauss_MPa": 0.7535,
+    "peak_at_mm": [
+     67.5,
+     69.3,
+     474.3
+    ],
+    "safety_factor": 517.607,
+    "max_displacement_mm": 0.015037
+   },
+   {
+    "ref": "Z_Rail_R",
+    "name": "Z_Rail_R",
+    "material": "bearing/rail steel (S55C)",
+    "yield_MPa": 590.0,
+    "peak_MPa": 5.5486,
+    "peak_gauss_MPa": 6.1958,
+    "peak_at_mm": [
+     82.5,
+     80.0,
+     368.978
+    ],
+    "safety_factor": 106.333,
+    "max_displacement_mm": 0.027308
+   },
+   {
+    "ref": "Z_Plate",
+    "name": "Z_Plate",
+    "material": "6061-T6",
+    "yield_MPa": 276.0,
+    "peak_MPa": 1.6126,
+    "peak_gauss_MPa": 1.723,
+    "peak_at_mm": [
+     -67.5,
+     65.0,
+     346.865
+    ],
+    "safety_factor": 171.149,
+    "max_displacement_mm": 0.02914
+   },
+   {
+    "ref": "Z_SpindleClamp_1",
+    "name": "Z_SpindleClamp_1",
+    "material": "6061-T6",
+    "yield_MPa": 276.0,
+    "peak_MPa": 1.1376,
+    "peak_gauss_MPa": 0.9385,
+    "peak_at_mm": [
+     45.0,
+     45.0,
+     298.299
+    ],
+    "safety_factor": 242.607,
+    "max_displacement_mm": 0.037367
+   },
+   {
+    "ref": "Z_SpindleClamp_2",
+    "name": "Z_SpindleClamp_2",
+    "material": "6061-T6",
+    "yield_MPa": 276.0,
+    "peak_MPa": 2.2995,
+    "peak_gauss_MPa": 1.8014,
+    "peak_at_mm": [
+     45.0,
+     45.0,
+     390.0
+    ],
+    "safety_factor": 120.024,
+    "max_displacement_mm": 0.030986
+   },
+   {
+    "ref": "Z_Spindle",
+    "name": "Z_Spindle",
+    "material": "spindle housing steel",
+    "yield_MPa": 250.0,
+    "peak_MPa": 3.0027,
+    "peak_gauss_MPa": 3.0139,
+    "peak_at_mm": [
+     0.046,
+     9.5,
+     202.0
+    ],
+    "safety_factor": 83.258,
+    "max_displacement_mm": 0.042897
+   }
+  ],
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 3.0027,
+    "limit": 250.0,
+    "unit": "MPa",
+    "ratio": 0.012011,
+    "close_at": 0.333333,
+    "margin": 3.0,
+    "status": "passes",
+    "where": {
+     "ref": "Z_Spindle/f:_cyl.c2.1;M:spindle_1k5w.s",
+     "at": [
+      0.046,
+      9.5,
+      202.0
+     ]
+    },
+    "part": "Z_Spindle"
+   },
+   {
+    "kind": "displacement",
+    "label": "Tool deflection",
+    "value": 0.042706,
+    "limit": 0.05,
+    "unit": "mm",
+    "ratio": 0.854119,
+    "close_at": 0.9,
+    "status": "passes",
+    "where": {
+     "ref": "Z_Spindle/f:_cyl.c2.3",
+     "at": [
+      -1.649,
+      -9.356,
+      193.0
+     ]
+    },
+    "faces": [
+     "Z_Spindle/f:_cyl.c2.3"
+    ]
+   }
+  ],
+  "mesh": {
+   "elements": 202414,
+   "straightened": 6,
+   "nodes": 323313,
+   "dofs": 969939,
+   "size_mm": 30.1975,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 33.857,
+   "solve_s": 123.963,
+   "stress_s": 0.447
+  },
+  "study": {
+   "parts": {
+    "Base_SideRail_L": {
+     "material": {
+      "name": "A6N01SS-T5 (MISUMI HFS8)",
+      "E_MPa": 69000,
+      "nu": 0.33,
+      "yield_MPa": 205,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Base_SideRail_R": {
+     "material": {
+      "name": "A6N01SS-T5 (MISUMI HFS8)",
+      "E_MPa": 69000,
+      "nu": 0.33,
+      "yield_MPa": 205,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Gantry_Upright_L": {
+     "material": {
+      "name": "A6N01SS-T5 (MISUMI HFS8)",
+      "E_MPa": 69000,
+      "nu": 0.33,
+      "yield_MPa": 205,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Gantry_Upright_R": {
+     "material": {
+      "name": "A6N01SS-T5 (MISUMI HFS8)",
+      "E_MPa": 69000,
+      "nu": 0.33,
+      "yield_MPa": 205,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Gantry_Beam": {
+     "material": {
+      "name": "A6N01SS-T5 (MISUMI HFS8)",
+      "E_MPa": 69000,
+      "nu": 0.33,
+      "yield_MPa": 205,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Gantry_SidePlate_L": {
+     "material": {
+      "name": "6061-T6",
+      "E_MPa": 68900,
+      "nu": 0.33,
+      "yield_MPa": 276,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Gantry_SidePlate_R": {
+     "material": {
+      "name": "6061-T6",
+      "E_MPa": 68900,
+      "nu": 0.33,
+      "yield_MPa": 276,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "X_CarriagePlate": {
+     "material": {
+      "name": "6061-T6",
+      "E_MPa": 68900,
+      "nu": 0.33,
+      "yield_MPa": 276,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Z_Riser_L": {
+     "material": {
+      "name": "6061-T6",
+      "E_MPa": 68900,
+      "nu": 0.33,
+      "yield_MPa": 276,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Z_Riser_R": {
+     "material": {
+      "name": "6061-T6",
+      "E_MPa": 68900,
+      "nu": 0.33,
+      "yield_MPa": 276,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Z_Plate": {
+     "material": {
+      "name": "6061-T6",
+      "E_MPa": 68900,
+      "nu": 0.33,
+      "yield_MPa": 276,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "X_Rail_1": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "X_Rail_2": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "X_Carriage_11": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "X_Carriage_12": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "X_Carriage_21": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "X_Carriage_22": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "Z_Rail_L": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "Z_Rail_R": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "Z_Carriage_L1": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "Z_Carriage_L2": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "Z_Carriage_R1": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "Z_Carriage_R2": {
+     "material": {
+      "name": "bearing/rail steel (S55C)",
+      "E_MPa": 205000,
+      "nu": 0.29,
+      "yield_MPa": 590,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "Z_Spindle": {
+     "material": {
+      "name": "spindle housing steel",
+      "E_MPa": 200000,
+      "nu": 0.29,
+      "yield_MPa": 250,
+      "density_t_per_mm3": 7.85e-09
+     }
+    },
+    "Z_SpindleClamp_1": {
+     "material": {
+      "name": "6061-T6",
+      "E_MPa": 68900,
+      "nu": 0.33,
+      "yield_MPa": 276,
+      "density_t_per_mm3": 2.7e-09
+     }
+    },
+    "Z_SpindleClamp_2": {
+     "material": {
+      "name": "6061-T6",
+      "E_MPa": 68900,
+      "nu": 0.33,
+      "yield_MPa": 276,
+      "density_t_per_mm3": 2.7e-09
+     }
+    }
+   },
+   "fixtures": [
+    {
+     "faces": [
+      "Base_SideRail_L/f:tube_like.tube_make_rect1.4;Ge:tube_like.tube"
+     ],
+     "type": "fixed"
+    },
+    {
+     "faces": [
+      "Base_SideRail_R/f:tube_like.tube_make_rect1.4;Ge:tube_like.tube"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "Z_Spindle/f:_cyl.c2.3"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      200,
+      0
+     ]
+    }
+   ],
+   "margin": 3,
+   "checks": [
+    {
+     "kind": "stress"
+    },
+    {
+     "kind": "displacement",
+     "limit_mm": 0.05,
+     "faces": [
+      "Z_Spindle/f:_cyl.c2.3"
+     ],
+     "label": "Tool deflection"
+    }
+   ]
+  },
+  "material": null,
+  "fixtures": [
+   {
+    "faces": [
+     "Base_SideRail_L/f:tube_like.tube_make_rect1.4;Ge:tube_like.tube"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     16.6736,
+     -99.9825,
+     0.1124
+    ]
+   },
+   {
+    "faces": [
+     "Base_SideRail_R/f:tube_like.tube_make_rect1.4;Ge:tube_like.tube"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -16.6736,
+     -100.0175,
+     -0.1124
+    ]
+   }
+  ],
+  "connections": [
+   {
+    "between": [
+     "Gantry_Upright_L",
+     "Base_SideRail_L"
+    ],
+    "refs": [
+     "Gantry_Upright_L",
+     "Base_SideRail_L"
+    ],
+    "type": "bonded",
+    "area_mm2": 676.7085,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Base_SideRail_L/f:tube_like.tube_make_rect1.2;Ge:tube_like.tube",
+     "Gantry_Upright_L/f:tube_like.tube_cut1~fc33a3f0bde0"
+    ]
+   },
+   {
+    "between": [
+     "Base_SideRail_L",
+     "Gantry_SidePlate_L"
+    ],
+    "refs": [
+     "Base_SideRail_L",
+     "Gantry_SidePlate_L"
+    ],
+    "type": "bonded",
+    "area_mm2": 12573.0199,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Base_SideRail_L/f:tube_like.tube_make_rect1.1;Ge:tube_like.tube",
+     "Gantry_SidePlate_L/f:gantry_side_plate.p_abpnmp16~83c08ec1c305"
+    ]
+   },
+   {
+    "between": [
+     "Gantry_Upright_R",
+     "Base_SideRail_R"
+    ],
+    "refs": [
+     "Gantry_Upright_R",
+     "Base_SideRail_R"
+    ],
+    "type": "bonded",
+    "area_mm2": 676.7085,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Base_SideRail_R/f:tube_like.tube_make_rect1.2;Ge:tube_like.tube",
+     "Gantry_Upright_R/f:tube_like.tube_cut1~fc33a3f0bde0"
+    ]
+   },
+   {
+    "between": [
+     "Base_SideRail_R",
+     "Gantry_SidePlate_R"
+    ],
+    "refs": [
+     "Base_SideRail_R",
+     "Gantry_SidePlate_R"
+    ],
+    "type": "bonded",
+    "area_mm2": 12573.0199,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Base_SideRail_R/f:tube_like.tube_make_rect1.3;Ge:tube_like.tube",
+     "Gantry_SidePlate_R/f:gantry_side_plate.p_abpnmp16~83c08ec1c305"
+    ]
+   },
+   {
+    "between": [
+     "Gantry_Upright_L",
+     "Gantry_SidePlate_L"
+    ],
+    "refs": [
+     "Gantry_Upright_L",
+     "Gantry_SidePlate_L"
+    ],
+    "type": "bonded",
+    "area_mm2": 18459.5299,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Gantry_Upright_L/f:tube_like.tube_make_rect1.1;Ge:tube_like.tube",
+     "Gantry_SidePlate_L/f:gantry_side_plate.p_abpnmp16~83c08ec1c305"
+    ]
+   },
+   {
+    "between": [
+     "Gantry_Upright_L",
+     "Gantry_Beam"
+    ],
+    "refs": [
+     "Gantry_Upright_L",
+     "Gantry_Beam"
+    ],
+    "type": "bonded",
+    "area_mm2": 1353.417,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Gantry_Upright_L/f:tube_like.tube~83fc6ca492e3",
+     "Gantry_Beam/f:tube_like.tube_make_rect1.2;Ge:tube_like.tube"
+    ]
+   },
+   {
+    "between": [
+     "Gantry_SidePlate_L",
+     "Gantry_Beam"
+    ],
+    "refs": [
+     "Gantry_SidePlate_L",
+     "Gantry_Beam"
+    ],
+    "type": "bonded",
+    "area_mm2": 2887.2115,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Gantry_SidePlate_L/f:gantry_side_plate.p_abpnmp16~83c08ec1c305",
+     "Gantry_Beam/f:tube_like.tube_cut1~fc33a3f0bde0"
+    ]
+   },
+   {
+    "between": [
+     "Gantry_Upright_R",
+     "Gantry_SidePlate_R"
+    ],
+    "refs": [
+     "Gantry_Upright_R",
+     "Gantry_SidePlate_R"
+    ],
+    "type": "bonded",
+    "area_mm2": 18459.5299,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Gantry_Upright_R/f:tube_like.tube_make_rect1.3;Ge:tube_like.tube",
+     "Gantry_SidePlate_R/f:gantry_side_plate.p_abpnmp16~83c08ec1c305"
+    ]
+   },
+   {
+    "between": [
+     "Gantry_Upright_R",
+     "Gantry_Beam"
+    ],
+    "refs": [
+     "Gantry_Upright_R",
+     "Gantry_Beam"
+    ],
+    "type": "bonded",
+    "area_mm2": 1353.417,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Gantry_Upright_R/f:tube_like.tube~83fc6ca492e3",
+     "Gantry_Beam/f:tube_like.tube_make_rect1.2;Ge:tube_like.tube"
+    ]
+   },
+   {
+    "between": [
+     "Gantry_SidePlate_R",
+     "Gantry_Beam"
+    ],
+    "refs": [
+     "Gantry_SidePlate_R",
+     "Gantry_Beam"
+    ],
+    "type": "bonded",
+    "area_mm2": 2887.2115,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Gantry_SidePlate_R/f:gantry_side_plate.p_abpnmp16~83c08ec1c305",
+     "Gantry_Beam/f:tube_like.tube~83fc6ca492e3"
+    ]
+   },
+   {
+    "between": [
+     "X_Rail_1",
+     "Gantry_Beam"
+    ],
+    "refs": [
+     "X_Rail_1",
+     "Gantry_Beam"
+    ],
+    "type": "bonded",
+    "area_mm2": 10545.531,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Gantry_Beam/f:tube_like.tube_make_rect1.1;Ge:tube_like.tube",
+     "X_Rail_1/f:rail_body.r_benjbm9_cut1~355424e4c607"
+    ]
+   },
+   {
+    "between": [
+     "X_Rail_2",
+     "Gantry_Beam"
+    ],
+    "refs": [
+     "X_Rail_2",
+     "Gantry_Beam"
+    ],
+    "type": "bonded",
+    "area_mm2": 10545.531,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Gantry_Beam/f:tube_like.tube_make_rect1.1;Ge:tube_like.tube",
+     "X_Rail_2/f:rail_body.r_benjbm9_cut1~355424e4c607"
+    ]
+   },
+   {
+    "between": [
+     "X_Carriage_11",
+     "X_Rail_1"
+    ],
+    "refs": [
+     "X_Carriage_11",
+     "X_Rail_1"
+    ],
+    "type": "bonded",
+    "area_mm2": 3478.6178,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_Rail_1/f:rail_body.r.3",
+     "X_Rail_1/f:rail_body.r_benjbm9~c712105ed8f1",
+     "X_Rail_1/f:rail_body.r.4",
+     "X_Carriage_11/f:carriage_body.blk_aflkbp~302bacbdc565",
+     "X_Carriage_11/f:carriage_body.blk_aflkbp~4f9b9c981f89",
+     "X_Carriage_11/f:carriage_body.blk_aflkbp~454d8eb9641e"
+    ]
+   },
+   {
+    "between": [
+     "X_Carriage_12",
+     "X_Rail_1"
+    ],
+    "refs": [
+     "X_Carriage_12",
+     "X_Rail_1"
+    ],
+    "type": "bonded",
+    "area_mm2": 3478.6178,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_Rail_1/f:rail_body.r.3",
+     "X_Rail_1/f:rail_body.r_benjbm9~c712105ed8f1",
+     "X_Rail_1/f:rail_body.r.4",
+     "X_Carriage_12/f:carriage_body.blk_aflkbp~302bacbdc565",
+     "X_Carriage_12/f:carriage_body.blk_aflkbp~4f9b9c981f89",
+     "X_Carriage_12/f:carriage_body.blk_aflkbp~454d8eb9641e"
+    ]
+   },
+   {
+    "between": [
+     "X_Carriage_11",
+     "X_CarriagePlate"
+    ],
+    "refs": [
+     "X_Carriage_11",
+     "X_CarriagePlate"
+    ],
+    "type": "bonded",
+    "area_mm2": 3314.9668,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_Carriage_11/f:carriage_body.blk_eibmmn4~4fe2bd6def08",
+     "X_CarriagePlate/f:x_carriage_plate.p_fbkhip4~53eb8fb033be"
+    ]
+   },
+   {
+    "between": [
+     "X_Carriage_12",
+     "X_CarriagePlate"
+    ],
+    "refs": [
+     "X_Carriage_12",
+     "X_CarriagePlate"
+    ],
+    "type": "bonded",
+    "area_mm2": 3314.9668,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_Carriage_12/f:carriage_body.blk_eibmmn4~4fe2bd6def08",
+     "X_CarriagePlate/f:x_carriage_plate.p_fbkhip4~53eb8fb033be"
+    ]
+   },
+   {
+    "between": [
+     "X_Carriage_21",
+     "X_Rail_2"
+    ],
+    "refs": [
+     "X_Carriage_21",
+     "X_Rail_2"
+    ],
+    "type": "bonded",
+    "area_mm2": 3478.6178,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_Rail_2/f:rail_body.r.3",
+     "X_Rail_2/f:rail_body.r_benjbm9~c712105ed8f1",
+     "X_Rail_2/f:rail_body.r.4",
+     "X_Carriage_21/f:carriage_body.blk_aflkbp~302bacbdc565",
+     "X_Carriage_21/f:carriage_body.blk_aflkbp~4f9b9c981f89",
+     "X_Carriage_21/f:carriage_body.blk_aflkbp~454d8eb9641e"
+    ]
+   },
+   {
+    "between": [
+     "X_Carriage_22",
+     "X_Rail_2"
+    ],
+    "refs": [
+     "X_Carriage_22",
+     "X_Rail_2"
+    ],
+    "type": "bonded",
+    "area_mm2": 3478.6178,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_Rail_2/f:rail_body.r.3",
+     "X_Rail_2/f:rail_body.r_benjbm9~c712105ed8f1",
+     "X_Rail_2/f:rail_body.r.4",
+     "X_Carriage_22/f:carriage_body.blk_aflkbp~302bacbdc565",
+     "X_Carriage_22/f:carriage_body.blk_aflkbp~4f9b9c981f89",
+     "X_Carriage_22/f:carriage_body.blk_aflkbp~454d8eb9641e"
+    ]
+   },
+   {
+    "between": [
+     "X_Carriage_21",
+     "X_CarriagePlate"
+    ],
+    "refs": [
+     "X_Carriage_21",
+     "X_CarriagePlate"
+    ],
+    "type": "bonded",
+    "area_mm2": 3314.9668,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_Carriage_21/f:carriage_body.blk_eibmmn4~4fe2bd6def08",
+     "X_CarriagePlate/f:x_carriage_plate.p_fbkhip4~53eb8fb033be"
+    ]
+   },
+   {
+    "between": [
+     "X_Carriage_22",
+     "X_CarriagePlate"
+    ],
+    "refs": [
+     "X_Carriage_22",
+     "X_CarriagePlate"
+    ],
+    "type": "bonded",
+    "area_mm2": 3314.9668,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_Carriage_22/f:carriage_body.blk_eibmmn4~4fe2bd6def08",
+     "X_CarriagePlate/f:x_carriage_plate.p_fbkhip4~53eb8fb033be"
+    ]
+   },
+   {
+    "between": [
+     "Z_Riser_L",
+     "X_CarriagePlate"
+    ],
+    "refs": [
+     "Z_Riser_L",
+     "X_CarriagePlate"
+    ],
+    "type": "bonded",
+    "area_mm2": 5732.4834,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_CarriagePlate/f:x_carriage_plate.p_fbkhip4~e17da001148f",
+     "Z_Riser_L/f:z_riser.r.4"
+    ]
+   },
+   {
+    "between": [
+     "Z_Riser_R",
+     "X_CarriagePlate"
+    ],
+    "refs": [
+     "Z_Riser_R",
+     "X_CarriagePlate"
+    ],
+    "type": "bonded",
+    "area_mm2": 5732.4834,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "X_CarriagePlate/f:x_carriage_plate.p_fbkhip4~e17da001148f",
+     "Z_Riser_R/f:z_riser.r.4"
+    ]
+   },
+   {
+    "between": [
+     "Z_Carriage_L1",
+     "Z_Riser_L"
+    ],
+    "refs": [
+     "Z_Carriage_L1",
+     "Z_Riser_L"
+    ],
+    "type": "bonded",
+    "area_mm2": 2053.3881,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Riser_L/f:z_riser.r_hjopjd8~37bc21f20107",
+     "Z_Carriage_L1/f:carriage_body.blk_eibmmn4~4fe2bd6def08"
+    ]
+   },
+   {
+    "between": [
+     "Z_Carriage_L2",
+     "Z_Riser_L"
+    ],
+    "refs": [
+     "Z_Carriage_L2",
+     "Z_Riser_L"
+    ],
+    "type": "bonded",
+    "area_mm2": 2053.3881,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Riser_L/f:z_riser.r_hjopjd8~37bc21f20107",
+     "Z_Carriage_L2/f:carriage_body.blk_eibmmn4~4fe2bd6def08"
+    ]
+   },
+   {
+    "between": [
+     "Z_Carriage_L1",
+     "Z_Rail_L"
+    ],
+    "refs": [
+     "Z_Carriage_L1",
+     "Z_Rail_L"
+    ],
+    "type": "bonded",
+    "area_mm2": 2190.7814,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Carriage_L1/f:carriage_body.blk_aflkbp~302bacbdc565",
+     "Z_Carriage_L1/f:carriage_body.blk_aflkbp~4f9b9c981f89",
+     "Z_Carriage_L1/f:carriage_body.blk_aflkbp~454d8eb9641e",
+     "Z_Rail_L/f:rail_body.r.3",
+     "Z_Rail_L/f:rail_body.r_benjbm5~3e901fedc0a9",
+     "Z_Rail_L/f:rail_body.r.4"
+    ]
+   },
+   {
+    "between": [
+     "Z_Carriage_L2",
+     "Z_Rail_L"
+    ],
+    "refs": [
+     "Z_Carriage_L2",
+     "Z_Rail_L"
+    ],
+    "type": "bonded",
+    "area_mm2": 2190.7814,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Carriage_L2/f:carriage_body.blk_aflkbp~302bacbdc565",
+     "Z_Carriage_L2/f:carriage_body.blk_aflkbp~4f9b9c981f89",
+     "Z_Carriage_L2/f:carriage_body.blk_aflkbp~454d8eb9641e",
+     "Z_Rail_L/f:rail_body.r.3",
+     "Z_Rail_L/f:rail_body.r_benjbm5~3e901fedc0a9",
+     "Z_Rail_L/f:rail_body.r.4"
+    ]
+   },
+   {
+    "between": [
+     "Z_Rail_L",
+     "Z_Plate"
+    ],
+    "refs": [
+     "Z_Rail_L",
+     "Z_Plate"
+    ],
+    "type": "bonded",
+    "area_mm2": 4420.4784,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Rail_L/f:rail_body.r_benjbm5_cut1~8b9b6399e983",
+     "Z_Plate/f:z_plate.p_eejpak8~49ce55a4cd4f"
+    ]
+   },
+   {
+    "between": [
+     "Z_Carriage_R1",
+     "Z_Riser_R"
+    ],
+    "refs": [
+     "Z_Carriage_R1",
+     "Z_Riser_R"
+    ],
+    "type": "bonded",
+    "area_mm2": 2053.3881,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Riser_R/f:z_riser.r_hjopjd8~37bc21f20107",
+     "Z_Carriage_R1/f:carriage_body.blk_eibmmn4~4fe2bd6def08"
+    ]
+   },
+   {
+    "between": [
+     "Z_Carriage_R2",
+     "Z_Riser_R"
+    ],
+    "refs": [
+     "Z_Carriage_R2",
+     "Z_Riser_R"
+    ],
+    "type": "bonded",
+    "area_mm2": 2053.3881,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Riser_R/f:z_riser.r_hjopjd8~37bc21f20107",
+     "Z_Carriage_R2/f:carriage_body.blk_eibmmn4~4fe2bd6def08"
+    ]
+   },
+   {
+    "between": [
+     "Z_Carriage_R1",
+     "Z_Rail_R"
+    ],
+    "refs": [
+     "Z_Carriage_R1",
+     "Z_Rail_R"
+    ],
+    "type": "bonded",
+    "area_mm2": 2190.7814,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Carriage_R1/f:carriage_body.blk_aflkbp~302bacbdc565",
+     "Z_Carriage_R1/f:carriage_body.blk_aflkbp~4f9b9c981f89",
+     "Z_Carriage_R1/f:carriage_body.blk_aflkbp~454d8eb9641e",
+     "Z_Rail_R/f:rail_body.r.3",
+     "Z_Rail_R/f:rail_body.r_benjbm5~3e901fedc0a9",
+     "Z_Rail_R/f:rail_body.r.4"
+    ]
+   },
+   {
+    "between": [
+     "Z_Carriage_R2",
+     "Z_Rail_R"
+    ],
+    "refs": [
+     "Z_Carriage_R2",
+     "Z_Rail_R"
+    ],
+    "type": "bonded",
+    "area_mm2": 2190.7814,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Carriage_R2/f:carriage_body.blk_aflkbp~302bacbdc565",
+     "Z_Carriage_R2/f:carriage_body.blk_aflkbp~4f9b9c981f89",
+     "Z_Carriage_R2/f:carriage_body.blk_aflkbp~454d8eb9641e",
+     "Z_Rail_R/f:rail_body.r.3",
+     "Z_Rail_R/f:rail_body.r_benjbm5~3e901fedc0a9",
+     "Z_Rail_R/f:rail_body.r.4"
+    ]
+   },
+   {
+    "between": [
+     "Z_Rail_R",
+     "Z_Plate"
+    ],
+    "refs": [
+     "Z_Rail_R",
+     "Z_Plate"
+    ],
+    "type": "bonded",
+    "area_mm2": 4420.4784,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Rail_R/f:rail_body.r_benjbm5_cut1~8b9b6399e983",
+     "Z_Plate/f:z_plate.p_eejpak8~49ce55a4cd4f"
+    ]
+   },
+   {
+    "between": [
+     "Z_SpindleClamp_1",
+     "Z_Plate"
+    ],
+    "refs": [
+     "Z_SpindleClamp_1",
+     "Z_Plate"
+    ],
+    "type": "bonded",
+    "area_mm2": 5263.1522,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Plate/f:z_plate.p_eejpak8~653ae915de08",
+     "Z_SpindleClamp_1/f:spindle_clamp.c_akfoel4~82391a1550fc"
+    ]
+   },
+   {
+    "between": [
+     "Z_SpindleClamp_2",
+     "Z_Plate"
+    ],
+    "refs": [
+     "Z_SpindleClamp_2",
+     "Z_Plate"
+    ],
+    "type": "bonded",
+    "area_mm2": 5263.1522,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_Plate/f:z_plate.p_eejpak8~653ae915de08",
+     "Z_SpindleClamp_2/f:spindle_clamp.c_akfoel4~82391a1550fc"
+    ]
+   },
+   {
+    "between": [
+     "Z_SpindleClamp_1",
+     "Z_Spindle"
+    ],
+    "refs": [
+     "Z_SpindleClamp_1",
+     "Z_Spindle"
+    ],
+    "type": "bonded",
+    "area_mm2": 12072.1474,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_SpindleClamp_1/f:spindle_clamp.c_akfoel4~756eed0957d1",
+     "Z_SpindleClamp_1/f:spindle_clamp.c_akfoel4~c8c68517d3a8",
+     "Z_Spindle/f:_cyl.c.1"
+    ]
+   },
+   {
+    "between": [
+     "Z_SpindleClamp_2",
+     "Z_Spindle"
+    ],
+    "refs": [
+     "Z_SpindleClamp_2",
+     "Z_Spindle"
+    ],
+    "type": "bonded",
+    "area_mm2": 12072.1474,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "Z_SpindleClamp_2/f:spindle_clamp.c_akfoel4~756eed0957d1",
+     "Z_SpindleClamp_2/f:spindle_clamp.c_akfoel4~c8c68517d3a8",
+     "Z_Spindle/f:_cyl.c.1"
+    ]
+   }
+  ],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "Base_SideRail_L/f:tube_like.tube_make_rect1.4;Ge:tube_like.tube": {
+    "ref": "Base_SideRail_L/f:tube_like.tube_make_rect1.4;Ge:tube_like.tube",
+    "ordinal": 3,
+    "area": 29999.999999999996,
+    "center": [
+     -300.0,
+     0.0,
+     0.0
+    ]
+   },
+   "Base_SideRail_R/f:tube_like.tube_make_rect1.4;Ge:tube_like.tube": {
+    "ref": "Base_SideRail_R/f:tube_like.tube_make_rect1.4;Ge:tube_like.tube",
+    "ordinal": 3,
+    "area": 29999.999999999996,
+    "center": [
+     300.0,
+     0.0,
+     0.0
+    ]
+   },
+   "Z_Spindle/f:_cyl.c2.3": {
+    "ref": "Z_Spindle/f:_cyl.c2.3",
+    "ordinal": 11,
+    "area": 283.5287369864788,
+    "center": [
+     -1.7763568394002505e-15,
+     -7.546793056697768e-16,
+     193.0
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "Gantry",
+ "written": [
+  "/home/erno/CNC/studies/out_y/result.json",
+  "/home/erno/CNC/studies/out_y/result.glb",
+  "/home/erno/CNC/studies/out_y/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

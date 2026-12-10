@@ -1,0 +1,203 @@
+Assembly,Instance,Component,Type,r0,r1,r2,r3,r4,r5,r6,r7,r8,tx_mm,ty_mm,tz_mm,Material
+CNC_Frame,Base_SideRail_L,Profile_4080_L750,part,1,0,0,0,0,-1,0,1,0,-300,-375,40,6061-T6 (SS)
+CNC_Frame,Y_RailBeam_L,Profile_4080_L750,part,0,0,1,1,0,0,0,1,0,-110,-375,100,6061-T6 (SS)
+CNC_Frame,Base_SideRail_R,Profile_4080_L750,part,1,0,0,0,0,-1,0,1,0,300,-375,40,6061-T6 (SS)
+CNC_Frame,Y_RailBeam_R,Profile_4080_L750,part,0,0,1,1,0,0,0,1,0,110,-375,100,6061-T6 (SS)
+CNC_Frame,Base_Cross_1,Profile_4080_L560,part,0,1,0,0,0,1,1,0,0,-280,-355,40,6061-T6 (SS)
+CNC_Frame,Base_Cross_2,Profile_4080_L560,part,0,1,0,0,0,1,1,0,0,-280,-120,40,6061-T6 (SS)
+CNC_Frame,Base_Cross_3,Profile_4080_L560,part,0,1,0,0,0,1,1,0,0,-280,120,40,6061-T6 (SS)
+CNC_Frame,Base_Cross_4,Profile_4080_L560,part,0,1,0,0,0,1,1,0,0,-280,355,40,6061-T6 (SS)
+CNC_Frame,Gantry_Upright_L,Profile_8080_L235,part,1,0,0,0,1,0,0,0,1,-280,223,80,6061-T6 (SS)
+CNC_Frame,Gantry_SidePlate_L,GantrySidePlate_12,part,-1,0,0,0,-1,0,0,0,1,-320,223,0,6061-T6 (SS)
+CNC_Frame,Gantry_Upright_R,Profile_8080_L235,part,1,0,0,0,1,0,0,0,1,280,223,80,6061-T6 (SS)
+CNC_Frame,Gantry_SidePlate_R,GantrySidePlate_12,part,1,0,0,0,1,0,0,0,1,320,223,0,6061-T6 (SS)
+CNC_Frame,Gantry_Beam,Profile_80160_L640,part,0,1,0,0,0,1,1,0,0,-320,223,395,6061-T6 (SS)
+CNC_Frame,Y_Rail_L,HGR20_L690,part,0,1,0,-1,0,0,0,0,1,-110,0,120,Plain Carbon Steel
+CNC_Frame,Y_Rail_R,HGR20_L690,part,0,1,0,-1,0,0,0,0,1,110,0,120,Plain Carbon Steel
+CNC_Frame,Y_Spacer,SupportSpacer,part,0,1,0,-1,0,0,0,0,1,0,-365,80,6061-T6 (SS)
+CNC_Frame,Y_BF12,BF12,part,0,1,0,-1,0,0,0,0,1,0,-355,115,Plain Carbon Steel
+CNC_Frame,Y_MotorBracket,MotorBracket,part,0,1,0,-1,0,0,0,0,1,0,322,80,6061-T6 (SS)
+CNC_Frame,Y_BK12,BK12,part,0,1,0,-1,0,0,0,0,1,0,332,115,Plain Carbon Steel
+CNC_Frame,Y_Coupler,JawCoupler_8x10,part,0,1,0,-1,0,0,0,0,1,0,363,115,
+CNC_Frame,Y_Motor,NEMA23_CL,part,0,1,0,-1,0,0,0,0,1,0,402,115,
+CNC_Frame,Y_Screw,SFU1605_Y,part,0,1,0,-1,0,0,0,0,1,0,-365,115,Plain Carbon Steel
+CNC_Frame,X_Rail_1,HGR20_L540,part,1,0,0,-0,0,1,0,-1,0,0,183,345,Plain Carbon Steel
+CNC_Frame,X_Rail_2,HGR20_L540,part,1,0,0,-0,0,1,0,-1,0,0,183,445,Plain Carbon Steel
+CNC_Frame,X_Spacer,SupportSpacer,part,1,0,0,0,1,0,0,0,1,-315,223,475,6061-T6 (SS)
+CNC_Frame,X_BF12,BF12,part,1,0,0,0,1,0,0,0,1,-305,223,510,Plain Carbon Steel
+CNC_Frame,X_MotorBracket,MotorBracket,part,1,0,0,0,1,0,0,0,1,270,223,475,6061-T6 (SS)
+CNC_Frame,X_BK12,BK12,part,1,0,0,0,1,0,0,0,1,280,223,510,Plain Carbon Steel
+CNC_Frame,X_Coupler,JawCoupler_8x10,part,1,0,0,0,1,0,0,0,1,311,223,510,
+CNC_Frame,X_Motor,NEMA23_CL,part,1,0,0,0,1,0,0,0,1,350,223,510,
+CNC_Frame,X_Screw,SFU1605_X,part,1,0,0,0,1,0,0,0,1,-315,223,510,Plain Carbon Steel
+CNC_Frame,Gantry_SidePlate_L_S1,ISO4762_M8x30,part,0,0,1,0,1,-0,-1,0,0,-332,243,335,Alloy Steel
+CNC_Frame,Gantry_SidePlate_L_S2,ISO4762_M8x30,part,0,0,1,0,1,-0,-1,0,0,-332,243,375,Alloy Steel
+CNC_Frame,Gantry_SidePlate_L_S3,ISO4762_M8x30,part,0,0,1,0,1,-0,-1,0,0,-332,243,415,Alloy Steel
+CNC_Frame,Gantry_SidePlate_L_S4,ISO4762_M8x30,part,0,0,1,0,1,-0,-1,0,0,-332,243,455,Alloy Steel
+CNC_Frame,Gantry_SidePlate_L_S5,ISO4762_M8x30,part,0,0,1,0,1,-0,-1,0,0,-332,203,335,Alloy Steel
+CNC_Frame,Gantry_SidePlate_L_S6,ISO4762_M8x30,part,0,0,1,0,1,-0,-1,0,0,-332,203,375,Alloy Steel
+CNC_Frame,Gantry_SidePlate_L_S7,ISO4762_M8x30,part,0,0,1,0,1,-0,-1,0,0,-332,203,415,Alloy Steel
+CNC_Frame,Gantry_SidePlate_L_S8,ISO4762_M8x30,part,0,0,1,0,1,-0,-1,0,0,-332,203,455,Alloy Steel
+CNC_Frame,Gantry_SidePlate_R_S1,ISO4762_M8x30,part,0,0,1,0,-1,0,1,0,0,332,203,335,Alloy Steel
+CNC_Frame,Gantry_SidePlate_R_S2,ISO4762_M8x30,part,0,0,1,0,-1,0,1,0,0,332,203,375,Alloy Steel
+CNC_Frame,Gantry_SidePlate_R_S3,ISO4762_M8x30,part,0,0,1,0,-1,0,1,0,0,332,203,415,Alloy Steel
+CNC_Frame,Gantry_SidePlate_R_S4,ISO4762_M8x30,part,0,0,1,0,-1,0,1,0,0,332,203,455,Alloy Steel
+CNC_Frame,Gantry_SidePlate_R_S5,ISO4762_M8x30,part,0,0,1,0,-1,0,1,0,0,332,243,335,Alloy Steel
+CNC_Frame,Gantry_SidePlate_R_S6,ISO4762_M8x30,part,0,0,1,0,-1,0,1,0,0,332,243,375,Alloy Steel
+CNC_Frame,Gantry_SidePlate_R_S7,ISO4762_M8x30,part,0,0,1,0,-1,0,1,0,0,332,243,415,Alloy Steel
+CNC_Frame,Gantry_SidePlate_R_S8,ISO4762_M8x30,part,0,0,1,0,-1,0,1,0,0,332,243,455,Alloy Steel
+CNC_Frame,Y_BK12_S1,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-23,344.5,100.5,Alloy Steel
+CNC_Frame,Y_BK12_S2,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,23,344.5,100.5,Alloy Steel
+CNC_Frame,Y_BF12_S1,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-23,-345,100.5,Alloy Steel
+CNC_Frame,Y_BF12_S2,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,23,-345,100.5,Alloy Steel
+CNC_Frame,X_BK12_S1,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,292.5,246,495.5,Alloy Steel
+CNC_Frame,X_BK12_S2,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,292.5,200,495.5,Alloy Steel
+CNC_Frame,X_BF12_S1,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-295,246,495.5,Alloy Steel
+CNC_Frame,X_BF12_S2,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-295,200,495.5,Alloy Steel
+CNC_Table,Y_Carriage_L1,HGW20CC,part,0,1,0,-1,0,0,0,0,1,-110,-130,120,Plain Carbon Steel
+CNC_Table,Y_Carriage_L2,HGW20CC,part,0,1,0,-1,0,0,0,0,1,-110,130,120,Plain Carbon Steel
+CNC_Table,Y_Carriage_R1,HGW20CC,part,0,1,0,-1,0,0,0,0,1,110,-130,120,Plain Carbon Steel
+CNC_Table,Y_Carriage_R2,HGW20CC,part,0,1,0,-1,0,0,0,0,1,110,130,120,Plain Carbon Steel
+CNC_Table,Y_Table,TablePlate,part,1,0,0,0,1,0,0,0,1,0,0,150,6061-T6 (SS)
+CNC_Table,Y_Spoilboard,Spoilboard,part,1,0,0,0,1,0,0,0,1,0,0,165,
+CNC_Table,Y_NutBlock,YNutBlock,part,1,0,0,0,1,0,0,0,1,0,0,115,6061-T6 (SS)
+CNC_Table,Y_Nut,SFU1605_Nut,part,0,1,0,-1,0,0,0,0,1,0,-35,115,Plain Carbon Steel
+CNC_Table,Y_Table_S1,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-83.5,-110,158.5,Alloy Steel
+CNC_Table,Y_Table_S2,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-83.5,-150,158.5,Alloy Steel
+CNC_Table,Y_Table_S3,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-136.5,-110,158.5,Alloy Steel
+CNC_Table,Y_Table_S4,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-136.5,-150,158.5,Alloy Steel
+CNC_Table,Y_Table_S5,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-83.5,150,158.5,Alloy Steel
+CNC_Table,Y_Table_S6,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-83.5,110,158.5,Alloy Steel
+CNC_Table,Y_Table_S7,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-136.5,150,158.5,Alloy Steel
+CNC_Table,Y_Table_S8,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-136.5,110,158.5,Alloy Steel
+CNC_Table,Y_Table_S9,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,136.5,-110,158.5,Alloy Steel
+CNC_Table,Y_Table_S10,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,136.5,-150,158.5,Alloy Steel
+CNC_Table,Y_Table_S11,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,83.5,-110,158.5,Alloy Steel
+CNC_Table,Y_Table_S12,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,83.5,-150,158.5,Alloy Steel
+CNC_Table,Y_Table_S13,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,136.5,150,158.5,Alloy Steel
+CNC_Table,Y_Table_S14,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,136.5,110,158.5,Alloy Steel
+CNC_Table,Y_Table_S15,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,83.5,150,158.5,Alloy Steel
+CNC_Table,Y_Table_S16,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,83.5,110,158.5,Alloy Steel
+CNC_Table,Y_Table_S17,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-25,-15,158.5,Alloy Steel
+CNC_Table,Y_Table_S18,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-25,15,158.5,Alloy Steel
+CNC_Table,Y_Table_S19,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,25,-15,158.5,Alloy Steel
+CNC_Table,Y_Table_S20,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,25,15,158.5,Alloy Steel
+CNC_Table,Y_Spoilboard_S1,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-150,-150,173,Alloy Steel
+CNC_Table,Y_Spoilboard_S2,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-150,0,173,Alloy Steel
+CNC_Table,Y_Spoilboard_S3,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,-150,150,173,Alloy Steel
+CNC_Table,Y_Spoilboard_S4,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,0,-150,173,Alloy Steel
+CNC_Table,Y_Spoilboard_S5,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,0,0,173,Alloy Steel
+CNC_Table,Y_Spoilboard_S6,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,0,150,173,Alloy Steel
+CNC_Table,Y_Spoilboard_S7,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,150,-150,173,Alloy Steel
+CNC_Table,Y_Spoilboard_S8,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,150,0,173,Alloy Steel
+CNC_Table,Y_Spoilboard_S9,ISO4762_M6x20,part,1,0,0,0,1,0,0,0,1,150,150,173,Alloy Steel
+CNC_Table,Y_Nut_S1,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-19,-35,115,Alloy Steel
+CNC_Table,Y_Nut_S2,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-13.4350288,-35,128.435029,Alloy Steel
+CNC_Table,Y_Nut_S3,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,13.4350288,-35,128.435029,Alloy Steel
+CNC_Table,Y_Nut_S4,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,19,-35,115,Alloy Steel
+CNC_Table,Y_Nut_S5,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,13.4350288,-35,101.564971,Alloy Steel
+CNC_Table,Y_Nut_S6,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-13.4350288,-35,101.564971,Alloy Steel
+CNC_XCarriage,X_Carriage_11,HGH20CA,part,1,0,0,-0,0,1,0,-1,0,-60,183,345,Plain Carbon Steel
+CNC_XCarriage,X_Carriage_12,HGH20CA,part,1,0,0,-0,0,1,0,-1,0,60,183,345,Plain Carbon Steel
+CNC_XCarriage,X_Carriage_21,HGH20CA,part,1,0,0,-0,0,1,0,-1,0,-60,183,445,Plain Carbon Steel
+CNC_XCarriage,X_Carriage_22,HGH20CA,part,1,0,0,-0,0,1,0,-1,0,60,183,445,Plain Carbon Steel
+CNC_XCarriage,X_CarriagePlate,XCarriagePlate,part,1,0,0,0,1,0,0,0,1,0,153,300,6061-T6 (SS)
+CNC_XCarriage,X_NutBlock,XNutBlock,part,1,0,0,0,1,0,0,0,1,0,223,510,6061-T6 (SS)
+CNC_XCarriage,X_Nut,SFU1605_Nut,part,1,0,0,0,1,0,0,0,1,-35,223,510,Plain Carbon Steel
+CNC_XCarriage,Z_Spacer,SupportSpacer,part,0,0,1,-1,0,0,0,-1,0,0,133,395,6061-T6 (SS)
+CNC_XCarriage,Z_BF12,BF12,part,0,0,1,-1,0,0,0,-1,0,0,98,405,Plain Carbon Steel
+CNC_XCarriage,Z_MotorBracket,MotorBracket,part,0,0,1,-1,0,0,0,-1,0,0,133,590,6061-T6 (SS)
+CNC_XCarriage,Z_BK12,BK12,part,0,0,1,-1,0,0,0,-1,0,0,98,600,Plain Carbon Steel
+CNC_XCarriage,Z_Coupler,JawCoupler_8x10,part,0,0,1,-1,0,0,0,-1,0,0,98,631,
+CNC_XCarriage,Z_Motor,NEMA23_CL,part,0,0,1,-1,0,0,0,-1,0,0,98,670,
+CNC_XCarriage,Z_Screw,SFU1605_Z,part,0,0,1,-1,0,0,0,-1,0,0,98,395,Plain Carbon Steel
+CNC_XCarriage,Z_Riser_L,ZCarriageRiser,part,1,0,0,0,1,0,0,0,1,-75,93,370,6061-T6 (SS)
+CNC_XCarriage,Z_Carriage_L1,HGH15CA,part,0,0,1,1,0,0,0,1,0,-75,65,405,Plain Carbon Steel
+CNC_XCarriage,Z_Carriage_L2,HGH15CA,part,0,0,1,1,0,0,0,1,0,-75,65,505,Plain Carbon Steel
+CNC_XCarriage,Z_Riser_R,ZCarriageRiser,part,1,0,0,0,1,0,0,0,1,75,93,370,6061-T6 (SS)
+CNC_XCarriage,Z_Carriage_R1,HGH15CA,part,0,0,1,1,0,0,0,1,0,75,65,405,Plain Carbon Steel
+CNC_XCarriage,Z_Carriage_R2,HGH15CA,part,0,0,1,1,0,0,0,1,0,75,65,505,Plain Carbon Steel
+CNC_XCarriage,X_CarriagePlate_S1,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-42,138.5,361,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S2,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-42,138.5,329,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S3,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-78,138.5,361,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S4,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-78,138.5,329,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S5,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,78,138.5,361,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S6,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,78,138.5,329,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S7,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,42,138.5,361,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S8,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,42,138.5,329,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S9,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-42,138.5,461,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S10,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-42,138.5,429,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S11,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-78,138.5,461,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S12,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,-78,138.5,429,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S13,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,78,138.5,461,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S14,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,78,138.5,429,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S15,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,42,138.5,461,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S16,ISO4762_M5x20,part,0,0,1,-1,0,0,0,-1,0,42,138.5,429,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S17,ISO4762_M6x30,part,0,0,1,-1,0,0,0,-1,0,-15,133,492,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S18,ISO4762_M6x30,part,0,0,1,-1,0,0,0,-1,0,-15,133,528,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S19,ISO4762_M6x30,part,0,0,1,-1,0,0,0,-1,0,15,133,492,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S20,ISO4762_M6x30,part,0,0,1,-1,0,0,0,-1,0,15,133,528,Alloy Steel
+CNC_XCarriage,X_Nut_S1,ISO4762_M5x20,part,0,0,1,0,1,-0,-1,0,0,-35,242,510,Alloy Steel
+CNC_XCarriage,X_Nut_S2,ISO4762_M5x20,part,0,0,1,0,1,-0,-1,0,0,-35,236.435029,523.435029,Alloy Steel
+CNC_XCarriage,X_Nut_S3,ISO4762_M5x20,part,0,0,1,0,1,-0,-1,0,0,-35,209.564971,523.435029,Alloy Steel
+CNC_XCarriage,X_Nut_S4,ISO4762_M5x20,part,0,0,1,0,1,-0,-1,0,0,-35,204,510,Alloy Steel
+CNC_XCarriage,X_Nut_S5,ISO4762_M5x20,part,0,0,1,0,1,-0,-1,0,0,-35,209.564971,496.564971,Alloy Steel
+CNC_XCarriage,X_Nut_S6,ISO4762_M5x20,part,0,0,1,0,1,-0,-1,0,0,-35,236.435029,496.564971,Alloy Steel
+CNC_XCarriage,Z_BK12_S1,ISO4762_M6x20,part,0,0,1,-1,0,0,0,-1,0,-23,112.5,612.5,Alloy Steel
+CNC_XCarriage,Z_BK12_S2,ISO4762_M6x20,part,0,0,1,-1,0,0,0,-1,0,23,112.5,612.5,Alloy Steel
+CNC_XCarriage,Z_BF12_S1,ISO4762_M6x20,part,0,0,1,-1,0,0,0,-1,0,-23,112.5,415,Alloy Steel
+CNC_XCarriage,Z_BF12_S2,ISO4762_M6x20,part,0,0,1,-1,0,0,0,-1,0,23,112.5,415,Alloy Steel
+CNC_XCarriage,Z_Riser_L_S1,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,-62,128.5,418,Alloy Steel
+CNC_XCarriage,Z_Riser_L_S2,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,-62,128.5,392,Alloy Steel
+CNC_XCarriage,Z_Riser_L_S3,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,-88,128.5,418,Alloy Steel
+CNC_XCarriage,Z_Riser_L_S4,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,-88,128.5,392,Alloy Steel
+CNC_XCarriage,Z_Riser_L_S5,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,-62,128.5,518,Alloy Steel
+CNC_XCarriage,Z_Riser_L_S6,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,-62,128.5,492,Alloy Steel
+CNC_XCarriage,Z_Riser_L_S7,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,-88,128.5,518,Alloy Steel
+CNC_XCarriage,Z_Riser_L_S8,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,-88,128.5,492,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S21,ISO4762_M6x25,part,0,0,1,1,0,0,0,1,0,-75,146.5,385,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S22,ISO4762_M6x25,part,0,0,1,1,0,0,0,1,0,-75,146.5,495,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S23,ISO4762_M6x25,part,0,0,1,1,0,0,0,1,0,-75,146.5,530,Alloy Steel
+CNC_XCarriage,Z_Riser_R_S1,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,88,128.5,418,Alloy Steel
+CNC_XCarriage,Z_Riser_R_S2,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,88,128.5,392,Alloy Steel
+CNC_XCarriage,Z_Riser_R_S3,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,62,128.5,418,Alloy Steel
+CNC_XCarriage,Z_Riser_R_S4,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,62,128.5,392,Alloy Steel
+CNC_XCarriage,Z_Riser_R_S5,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,88,128.5,518,Alloy Steel
+CNC_XCarriage,Z_Riser_R_S6,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,88,128.5,492,Alloy Steel
+CNC_XCarriage,Z_Riser_R_S7,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,62,128.5,518,Alloy Steel
+CNC_XCarriage,Z_Riser_R_S8,ISO4762_M4x40,part,0,0,1,1,0,0,0,1,0,62,128.5,492,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S24,ISO4762_M6x25,part,0,0,1,1,0,0,0,1,0,75,146.5,385,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S25,ISO4762_M6x25,part,0,0,1,1,0,0,0,1,0,75,146.5,495,Alloy Steel
+CNC_XCarriage,X_CarriagePlate_S26,ISO4762_M6x25,part,0,0,1,1,0,0,0,1,0,75,146.5,530,Alloy Steel
+CNC_ZSlide,Z_Rail_L,HGR15_L300,part,0,0,1,1,0,0,0,1,0,-75,65,455,Plain Carbon Steel
+CNC_ZSlide,Z_Rail_R,HGR15_L300,part,0,0,1,1,0,0,0,1,0,75,65,455,Plain Carbon Steel
+CNC_ZSlide,Z_Plate,ZPlate,part,1,0,0,0,1,0,0,0,1,0,65,305,6061-T6 (SS)
+CNC_ZSlide,Z_NutBlock,ZNutBlock,part,1,0,0,0,1,0,0,0,1,0,98,515,6061-T6 (SS)
+CNC_ZSlide,Z_Nut,SFU1605_Nut,part,0,0,-1,-1,0,0,0,1,0,0,98,540,Plain Carbon Steel
+CNC_ZSlide,Z_SpindleClamp_1,SpindleClamp,part,1,0,0,0,1,0,0,0,1,0,0,310,6061-T6 (SS)
+CNC_ZSlide,Z_SpindleClamp_2,SpindleClamp,part,1,0,0,0,1,0,0,0,1,0,0,380,6061-T6 (SS)
+CNC_ZSlide,Z_Spindle,Spindle_1k5W,part,1,0,0,0,1,0,0,0,1,0,0,255,
+CNC_ZSlide,Z_Nut_S1,ISO4762_M5x20,part,1,0,0,0,1,0,0,0,1,-19,98,540,Alloy Steel
+CNC_ZSlide,Z_Nut_S2,ISO4762_M5x20,part,1,0,0,0,1,0,0,0,1,-13.4350288,111.435029,540,Alloy Steel
+CNC_ZSlide,Z_Nut_S3,ISO4762_M5x20,part,1,0,0,0,1,0,0,0,1,13.4350288,111.435029,540,Alloy Steel
+CNC_ZSlide,Z_Nut_S4,ISO4762_M5x20,part,1,0,0,0,1,0,0,0,1,19,98,540,Alloy Steel
+CNC_ZSlide,Z_Nut_S5,ISO4762_M5x20,part,1,0,0,0,1,0,0,0,1,13.4350288,84.5649712,540,Alloy Steel
+CNC_ZSlide,Z_Nut_S6,ISO4762_M5x20,part,1,0,0,0,1,0,0,0,1,-13.4350288,84.5649712,540,Alloy Steel
+CNC_ZSlide,Z_Plate_S1,ISO4762_M6x30,part,0,0,1,1,0,0,0,1,0,-30,65,325,Alloy Steel
+CNC_ZSlide,Z_Plate_S2,ISO4762_M6x30,part,0,0,1,1,0,0,0,1,0,-30,65,355,Alloy Steel
+CNC_ZSlide,Z_Plate_S3,ISO4762_M6x30,part,0,0,1,1,0,0,0,1,0,30,65,325,Alloy Steel
+CNC_ZSlide,Z_Plate_S4,ISO4762_M6x30,part,0,0,1,1,0,0,0,1,0,30,65,355,Alloy Steel
+CNC_ZSlide,Z_SpindleClamp_1_S1,ISO4762_M6x60,part,0,0,1,0,1,-0,-1,0,0,-45,-37,325,Alloy Steel
+CNC_ZSlide,Z_SpindleClamp_1_S2,ISO4762_M6x60,part,0,0,1,0,1,-0,-1,0,0,-45,-37,355,Alloy Steel
+CNC_ZSlide,Z_Plate_S5,ISO4762_M6x30,part,0,0,1,1,0,0,0,1,0,-30,65,395,Alloy Steel
+CNC_ZSlide,Z_Plate_S6,ISO4762_M6x30,part,0,0,1,1,0,0,0,1,0,-30,65,425,Alloy Steel
+CNC_ZSlide,Z_Plate_S7,ISO4762_M6x30,part,0,0,1,1,0,0,0,1,0,30,65,395,Alloy Steel
+CNC_ZSlide,Z_Plate_S8,ISO4762_M6x30,part,0,0,1,1,0,0,0,1,0,30,65,425,Alloy Steel
+CNC_ZSlide,Z_SpindleClamp_2_S1,ISO4762_M6x60,part,0,0,1,0,1,-0,-1,0,0,-45,-37,395,Alloy Steel
+CNC_ZSlide,Z_SpindleClamp_2_S2,ISO4762_M6x60,part,0,0,1,0,1,-0,-1,0,0,-45,-37,425,Alloy Steel
+CNC_ZSlide,Z_Plate_S9,ISO4762_M6x30,part,0,0,1,-1,0,0,0,-1,0,-18,45,490,Alloy Steel
+CNC_ZSlide,Z_Plate_S10,ISO4762_M6x30,part,0,0,1,-1,0,0,0,-1,0,18,45,490,Alloy Steel
+CNC_Router_300,CNC_Frame-1,CNC_Frame,assembly,1,0,0,0,1,0,0,0,1,0,0,0,
+CNC_Router_300,CNC_Table-1,CNC_Table,assembly,1,0,0,0,1,0,0,0,1,0,0,0,
+CNC_Router_300,CNC_XCarriage-1,CNC_XCarriage,assembly,1,0,0,0,1,0,0,0,1,0,0,0,
+CNC_Router_300,CNC_ZSlide-1,CNC_ZSlide,assembly,1,0,0,0,1,0,0,0,1,0,0,0,
