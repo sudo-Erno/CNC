@@ -46,11 +46,23 @@ The BOM includes loose end-clamp, bearing-cover, and nut-retainer hardware that 
 
 ## Render gallery
 
-| Rear perspective | Side view |
+| Front right perspective | Front left perspective |
 | --- | --- |
-| ![Rear perspective showing the gantry structure and drive components](renders/rear.png) | ![Side view showing the gantry and spindle overhang](renders/side.png) |
-| **Top view** | **Z-axis detail** |
-| ![Top view showing the table and frame layout](renders/top.png) | ![Close-up of the Z slide, spindle clamps, and linear guides](renders/zaxis.png) |
+| ![Front right perspective](renders/front.png) | ![Front left perspective](renders/front_left.png) |
+| **Rear left perspective** | **Rear right perspective** |
+| ![Rear left perspective](renders/rear.png) | ![Rear right perspective](renders/rear_right.png) |
+
+| Front elevation | Rear elevation |
+| --- | --- |
+| ![Orthographic front view](renders/front_elevation.png) | ![Orthographic rear view](renders/rear_elevation.png) |
+| **Left elevation** | **Right elevation** |
+| ![Orthographic left view](renders/left.png) | ![Orthographic right view](renders/right.png) |
+| **Top view** | **Bottom view** |
+| ![Orthographic top view](renders/top.png) | ![Orthographic underside view with the studio floor hidden](renders/bottom.png) |
+
+| Angled side view | Z-axis detail |
+| --- | --- |
+| ![Angled side view showing the spindle overhang](renders/side.png) | ![Close-up of the Z slide, spindle clamps, and round guides](renders/zaxis.png) |
 
 The rendered assembly is also available as [renders/cnc.glb](renders/cnc.glb).
 
@@ -62,7 +74,7 @@ The rendered assembly is also available as [renders/cnc.glb](renders/cnc.glb).
 | [src/export_sw.py](src/export_sw.py) | Exports distinct STEP parts, assembly placements, and the bill of materials |
 | [src/check_poses.py](src/check_poses.py) | Exact separation/intersection checks, guide end clearance, and checker self-test |
 | [src/fea_gantry.py](src/fea_gantry.py) | Legacy HIWIN study, disabled on this branch |
-| [renders/](renders/) | Five PNG views, the GLB assembly, and the Blender render script |
+| [renders/](renders/) | Twelve PNG views, the GLB assembly, and the Blender render script |
 | [sw/parts/](sw/parts/) | Exported component STEP files |
 | [sw/BOM.csv](sw/BOM.csv) | Bill of materials with quantities and material descriptions |
 | [sw/output/placements.csv](sw/output/placements.csv) | Component transforms and subassembly assignments |
@@ -136,13 +148,23 @@ cad model export <cnc_router_id> renders/cnc.glb --tolerance 0.1 --angle 8
 cad run renders/render.py
 ```
 
-The renderer writes all five views at 1920 × 1280, with adaptive sampling capped at 64 samples by default. To choose the sample cap and views:
+The renderer writes all twelve views at 1920 × 1280, with adaptive sampling capped at 64 samples by default. To choose the sample cap and views:
 
 ```sh
 cad run renders/render.py 128 front zaxis
 ```
 
-Available views are `front`, `rear`, `side`, `top`, and `zaxis`.
+Available perspectives are `front` (front right), `front_left`, `rear` (rear left), and `rear_right`. Orthographic views are `front_elevation`, `rear_elevation`, `left`, `right`, `top`, and `bottom`. The additional views are `side` (angled) and `zaxis` (detail).
+
+All whole-machine views fit the assembly bounds with a margin. The bottom view hides the studio floor and adds lighting beneath the frame. The Z-axis view intentionally crops around the spindle and slide.
+
+To check framing quickly without overwriting the finished images:
+
+```sh
+cad run renders/render.py 8 --draft --output-dir /tmp/cnc-render-drafts
+```
+
+Drafts are 960 × 640. Final renders can use the same `--output-dir` option to save to another folder.
 
 ## Historical gantry studies
 

@@ -2,28 +2,49 @@
 
 Run:  cad model export <cnc_router id> renders/cnc.glb --tolerance 0.1 --angle 8
       cad run renders/render.py [samples] [view ...]
-Views: front, rear, side, top, zaxis. Writes renders/<view>.png.
+No view arguments renders the complete set. Use --draft for half-resolution
+previews and --output-dir to choose a destination. Writes <view>.png.
 """
-import math
-import sys
+import argparse
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
+from bpy_extras.object_utils import world_to_camera_view
 
 from cad.blender import load
 
 HERE = Path(__file__).resolve().parent
-SAMPLES = int(sys.argv[1]) if len(sys.argv) > 1 else 64
 VIEWS = {
     # name: (direction from target to camera, lens mm, target offset from model centre in m, framing scale)
     "front": ((1.0, -1.35, 0.75), 70, (0, 0, -0.03), 0.72),
     "rear": ((-1.1, 1.3, 0.8), 70, (0, 0, -0.03), 0.72),
     "side": ((1.0, 0.0, 0.12), 85, (0, 0, -0.02), 0.68),
-    "top": ((0.0001, -0.25, 1.0), 85, (0, 0, 0), 0.68),
+    "top": ((0, 0, 1), 85, (0, 0, 0), 0.68),
     "zaxis": ((1.0, -0.35, 0.3), 85, None, 0.36),
+    "front_left": ((-1.0, -1.35, 0.75), 70, (0, 0, 0), 1),
+    "rear_right": ((1.1, 1.3, 0.8), 70, (0, 0, 0), 1),
+    "front_elevation": ((0, -1, 0), 85, (0, 0, 0), 1),
+    "rear_elevation": ((0, 1, 0), 85, (0, 0, 0), 1),
+    "left": ((-1, 0, 0), 85, (0, 0, 0), 1),
+    "right": ((1, 0, 0), 85, (0, 0, 0), 1),
+    "bottom": ((0, 0, -1), 85, (0, 0, 0), 1),
 }
-chosen = sys.argv[2:] or list(VIEWS)
+ORTHOGRAPHIC = {"front_elevation", "rear_elevation", "left", "right", "top", "bottom"}
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("samples", nargs="?", type=int, default=64, help="maximum Cycles samples (default: 64)")
+parser.add_argument("views", nargs="*", help="view names; omitted renders every view")
+parser.add_argument("--draft", action="store_true", help="960 x 640 preview, at most 8 samples")
+parser.add_argument("--output-dir", type=Path, default=HERE)
+args = parser.parse_args()
+if args.samples < 1:
+    parser.error("samples must be positive")
+chosen = args.views or list(VIEWS)
+unknown = set(chosen) - VIEWS.keys()
+if unknown:
+    parser.error(f"unknown views: {', '.join(sorted(unknown))}; choose from {', '.join(VIEWS)}")
+SAMPLES = min(args.samples, 8) if args.draft else args.samples
+args.output_dir.mkdir(parents=True, exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -56,6 +77,13 @@ for mat in bpy.data.materials:
         bsdf.inputs["Roughness"].default_value = 0.6
 
 centre, size = model.center, model.size
+bpy.context.view_layer.update()
+# Fit the bounds of each component, so empty corners of the overall assembly
+# box do not force distant cameras and excessive background around the machine.
+corners = [obj.matrix_world @ Vector(p)
+           for obj in model.root.children_recursive if obj.type == "MESH"
+           for p in obj.bound_box]
+assert corners, "the imported assembly has no mesh components"
 
 # floor
 bpy.ops.mesh.primitive_plane_add(size=20, location=(centre.x, centre.y, model.box[0].z if hasattr(model.box, "__getitem__") else 0))
@@ -80,6 +108,9 @@ scene.collection.objects.link(aim)
 area("key", (1.6, -1.8, 2.0), 350, 1.5)
 area("fill", (-2.0, -1.0, 1.0), 90, 2.0)
 area("rim", (-0.5, 2.2, 1.8), 250, 1.2)
+area("underside", (1.0, -1.2, -2.0), 250, 1.5)
+underside = bpy.data.objects["underside"]
+underside.hide_render = True
 scene.world = bpy.data.worlds.new("world")
 scene.world.use_nodes = True
 bg = scene.world.node_tree.nodes["Background"]
@@ -88,10 +119,11 @@ bg.inputs["Strength"].default_value = 0.35
 
 camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
 scene.collection.objects.link(camera)
-camera.constraints.new("TRACK_TO").target = aim
+camera.data.sensor_fit = "HORIZONTAL"
 scene.camera = camera
 
 scene.render.resolution_x, scene.render.resolution_y = 1920, 1280
+scene.render.resolution_percentage = 50 if args.draft else 100
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
 scene.cycles.samples = SAMPLES
@@ -113,9 +145,36 @@ for name in chosen:
         target = centre + Vector(offset)
     aim.location = target
     camera.data.lens = lens
-    view = math.tan(camera.data.angle / 2) * min(1, scene.render.resolution_y / scene.render.resolution_x)
-    distance = size.length / 2 / view * scale
-    camera.location = target + distance * Vector(direction).normalized()
-    scene.render.filepath = str(HERE / f"{name}.png")
+    outward = Vector(direction).normalized()
+    up_hint = Vector((0, 1, 0)) if abs(outward.z) > 0.99 else Vector((0, 0, 1))
+    right = up_hint.cross(outward).normalized()
+    up = outward.cross(right).normalized()
+    # Set an explicit roll, including at the top/bottom poles.
+    camera.rotation_euler = Matrix((right, up, outward)).transposed().to_euler()
+    aspect = scene.render.resolution_x / scene.render.resolution_y
+    local = [p - target for p in corners]
+    camera.data.type = "ORTHO" if name in ORTHOGRAPHIC else "PERSP"
+    if name in ORTHOGRAPHIC:
+        camera.data.ortho_scale = 2 * 1.12 * max(
+            max(abs(p.dot(right)) for p in local),
+            aspect * max(abs(p.dot(up)) for p in local))
+        distance = size.length * 2
+    elif offset is None:  # intentional spindle / Z-slide close-up
+        view = (36 / (2 * lens)) / aspect
+        distance = size.length / 2 / view * scale
+    else:
+        # Fit every box corner to the perspective frustum, with 12% breathing room.
+        tan_h = 36 / (2 * lens)
+        tan_v = tan_h / aspect
+        distance = max(p.dot(outward) + 1.12 * max(
+            abs(p.dot(right)) / tan_h, abs(p.dot(up)) / tan_v) for p in local)
+    camera.location = target + distance * outward
+    floor.hide_render = name == "bottom"
+    underside.hide_render = name != "bottom"
+    bpy.context.view_layer.update()
+    if offset is not None:
+        projected = [world_to_camera_view(scene, camera, p) for p in corners]
+        assert all(0 < p.x < 1 and 0 < p.y < 1 and p.z > 0 for p in projected), (name, projected)
+    scene.render.filepath = str(args.output_dir / f"{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", name, "camera", tuple(round(v, 3) for v in camera.location))
