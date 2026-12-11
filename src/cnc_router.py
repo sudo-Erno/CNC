@@ -1,26 +1,15 @@
-"""CNC router, 300 x 300 x 100 mm travel, fixed gantry + moving table.
+"""Budget CNC prototype: 300 x 300 x 100 mm travel, fixed gantry / moving table.
 
-Frame: MISUMI HFS8 aluminium profile, 10 mm slot (4080, 8080, 80160).
-Motion: HIWIN HGR20 (X, Y) / HGR15 (Z) rails, SFU1605 ball screws on BK12/BF12
-supports, NEMA 23 closed-loop motors, 1.5 kW 65 mm water-cooled spindle.
+Motion: end-supported smooth shafts (20 mm X/Y, 16 mm Z), custom plain-bush
+carriages and split end clamps; M12 x 1.75 threaded rods and captive hex nuts.
+Shafts guide; threaded rods drive. Threads are represented by nominal envelopes,
+not helical solids. Bush running clearance is a design allowance, not a fit spec.
 
-World frame: X left->right, Y front->back, Z up, origin at the floor under the
-machine centre. Spindle axis sits at X = carriage position, Y = 0.
-
-Every part is its own @model (one SLDPRT each). PLACEMENTS is plain data
-(part, instance, origin, x_dir, z_dir) shared by the assembly model and by
-export_sw.py, which writes the SolidWorks placement CSV from the same table.
-
-Catalog dimensions (verify against your supplier's drawing before machining):
-  HGR20 rail 20 x 17.5, P60, cbore 9.5x8.5, thru 6       HIWIN catalog G99TE
-  HGH20CA  W44 L77.5 H30 H1 4.6 B32 C36 M5               HIWIN catalog G99TE
-  HGW20CC  W63 L77.5 H30 H1 4.6 B53 C40 M6               HIWIN catalog G99TE
-  HGR15 rail 15 x 15, P60, cbore 7.5x5.3, thru 4.5       HIWIN catalog G99TE
-  HGH15CA  W34 L61.4 H28 H1 4.3 B26 C26 M4               HIWIN catalog G99TE
-  SFU1605 nut D28 flange D48x10 (flats 40) L45, 6x5.5 PCD38, M6 oil   TBI catalog 26.05 p.C47 SFU01605-4
-  BF12 L20 B60 H43 h25 B1 34 H1 32.5 P46 X6.6             Aluflex BF table (THK-equivalent)
-  BK12 L25, rest as BF12 (envelope)                      NOT VERIFIED - check THK BK table
-  NEMA23 56.4 sq, pilot 38.1x1.6, holes 47.14 sq, shaft 8 NEMA ICS 16
+Frame, motors, spindle and plate interfaces are inherited from the main design.
+Custom bush housings preserve the existing plate bolt patterns; these are NOT
+catalog HIWIN/SC/SK parts. Verify fits, wear, shaft deflection and backlash on a
+bench prototype before selecting cutting loads. No FEA result covers this variant.
+World frame: X left/right, Y front/back, Z up; all dimensions in mm.
 """
 import build123d as bd
 from cad import model
@@ -41,8 +30,8 @@ UPRIGHT_L = 235.0     # base top 80 -> beam bottom 315
 BEAM_L = 640.0
 XP_T = 20.0           # X carriage plate thickness
 ZP_T = 20.0           # Z plate thickness
-# Y stack from the beam front face toward the spindle: HGH20CA 30, X plate,
-# riser 40, HGH15CA 28, Z plate, clamp 45 to the spindle axis, which sits at Y = 0
+# Y stack: 30 mm X bush housing, X plate, 40 mm riser, 28 mm Z bush
+# housing, Z plate and 45 mm to the spindle axis at Y = 0.
 GANTRY_Y = 40 + 30 + XP_T + 40 + 28 + ZP_T + 45   # beam / upright centre Y
 BEAM_FRONT = GANTRY_Y - 40
 XP_BACK = BEAM_FRONT - 30
@@ -53,11 +42,11 @@ ZP_FRONT = ZP_BACK - ZP_T
 Z_SCREW_Y = XP_FRONT - 35                          # MotorBracket axis height
 SPINDLE_CLAMP_Z = (260.0, 330.0)                   # two clamps, bottoms at z_up = 0
 BEAM_END_Z = (335.0, 375.0, 415.0, 455.0)          # 80160 cell centres (end bores)
-NUT_HOLE_ANGLES = (0, 45, 135, 180, 225, 315)      # SFU flange holes, clear of the 40 flats
+NUT_HOLE_ANGLES = (0, 45, 135, 180, 225, 315)      # cartridge mounting flange
 Y_NUT_BLOCK_BOLTS = ((-25, -15), (-25, 15), (25, -15), (25, 15))
 M6_CBORE = 6.5
 M5_CBORE = 5.5    # X plate front: M5 heads under the Z risers and spacer
-M4_CBORE = 4.5    # Z riser back: M4 heads for the HGH15CA (thread M4 x 5 in the block)
+M4_CBORE = 4.5    # Z riser back: M4 heads for the Z bush housing (thread M4 x 5 in the housing)
 Z_RISER_BOLT_Z = (385.0, 495.0, 530.0)      # riser -> X plate M6, clear of the M5 counterbores
 SPOIL_T = 18.0                                     # MDF spoilboard
 SPOIL_CBORE = 10.0                                 # M6 heads 4 mm below the surface
@@ -191,137 +180,228 @@ def profile_80160_l640():
     return profile_body(2, 4, BEAM_L, "Profile_80160_L640")
 
 
-# ----------------------------------------------------------------- linear guides
-def rail_body(width, height, length, cb_d, cb_h, thru_d, label):
-    """Rail along local X centred, base at z=0. Holes on 60 mm pitch."""
-    r = bd.Box(length, width, height, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-    n = int((length - 30) // 60) + 1
-    x0 = -(n - 1) * 60 / 2
-    for k in range(n):
-        x = x0 + 60 * k
-        r = r - _cyl(thru_d, height + 2, (x, 0, -1)) - _cyl(cb_d, cb_h + 1, (x, 0, height - cb_h))
-    return _finish(r, label, STEEL)
+# ----------------------------------------------------------------- prototype motion
+SHAFT_XY_D = 20.0
+SHAFT_Z_D = 16.0
+ROD_D = 12.0
+ROD_PITCH = 1.75
+BUSH_CLEARANCE = 0.15     # diametral allowance, tune to material and shaft finish
+GUIDE_SPECS = {
+    # shaft length, diameter, centre above mount, end-clamp length, carriage length
+    "Y": (690.0, SHAFT_XY_D, 15.0, 20.0, 60.0),
+    "X": (540.0, SHAFT_XY_D, 15.0, 20.0, 50.0),
+    "Z": (300.0, SHAFT_Z_D, 14.0, 20.0, 40.0),
+}
+
+
+def shaft_body(length, diameter, height, label):
+    return _finish(_cyl(diameter, length, (-length / 2, 0, height), "x"), label, STEEL)
 
 
 @model
-def hgr20_l690():
-    return rail_body(20, 17.5, 690, 9.5, 8.5, 6.0, "HGR20_L690")
+def shaft_20_l690():
+    return shaft_body(690, 20, 15, "Shaft_D20_L690")
 
 
 @model
-def hgr20_l540():
-    return rail_body(20, 17.5, 540, 9.5, 8.5, 6.0, "HGR20_L540")
+def shaft_20_l540():
+    return shaft_body(540, 20, 15, "Shaft_D20_L540")
 
 
 @model
-def hgr15_l300():
-    return rail_body(15, 15, 300, 7.5, 5.3, 4.5, "HGR15_L300")
+def shaft_16_l300():
+    return shaft_body(300, 16, 14, "Shaft_D16_L300")
 
 
-def carriage_body(W, L, H, H1, rail_w, rail_h, B, C, tap_d, label, flange_w=None, clearance=0.5):
-    """Block centred on the rail frame: length along X, rail base at z=0."""
-    blk = bd.Box(L, W, H - H1, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-    blk = blk.moved(bd.Location((0, 0, H1)))
-    if flange_w is not None:   # flanged block: lower body narrower than the 8 mm flange
-        blk = blk - _bounds((-L / 2 - 1, L / 2 + 1, flange_w / 2, W / 2 + 1, H1 - 1, H - 8))
-        blk = blk - _bounds((-L / 2 - 1, L / 2 + 1, -W / 2 - 1, -flange_w / 2, H1 - 1, H - 8))
-    blk = blk - _bounds((-L / 2 - 1, L / 2 + 1, -rail_w / 2 - clearance, rail_w / 2 + clearance, H1 - 1,
-                         rail_h + clearance))
-    for sx in (1, -1):
-        for sy in (1, -1):
-            blk = blk - _cyl(tap_d, -10, (sx * C / 2, sy * B / 2, H + 0.01))
-    return _finish(blk, label, BLOCK)
+def end_clamp_body(d, h, width, bolt_pitch, label):
+    """Custom split shaft clamp: 5 mm foot, two M4 clearance mount holes.
 
-
-@model
-def hgh20ca():
-    return carriage_body(44, 77.5, 30, 4.6, 20, 17.5, 32, 36, 4.2, "HGH20CA")
+    M3 cross clamp screw (purchased, not modelled) at 12 mm above shaft centre.
+    The foot bears on the supporting plate/profile; slot fasteners are not shown.
+    """
+    top = h + 14
+    c = _bounds((-10, 10, -width / 2, width / 2, 0, 5))
+    c = c + _bounds((-10, 10, -d / 2 - 4, d / 2 + 4, 0, top))
+    c = c - _cyl(d, 22, (-11, 0, h), "x")
+    c = c - _bounds((-11, 11, -0.4, 0.4, h, top + 1))
+    for y in (-bolt_pitch / 2, bolt_pitch / 2):
+        c = c - _cyl(4.5, 7, (0, y, -1))
+    c = c - _cyl(3.4, width + 2, (0, -width / 2 - 1, h + 12), "y")
+    return _finish(c, label, ALU_DARK)
 
 
 @model
-def hgw20cc():
-    return carriage_body(63, 77.5, 30, 4.6, 20, 17.5, 53, 40, 5.0, "HGW20CC", flange_w=44)
+def shaft_clamp_20():
+    return end_clamp_body(20, 15, 46, 38, "ShaftClamp_D20")
 
 
 @model
-def hgh15ca():
-    return carriage_body(34, 61.4, 28, 4.3, 15, 15, 26, 26, 3.3, "HGH15CA")
+def shaft_clamp_16():
+    return end_clamp_body(16, 14, 40, 32, "ShaftClamp_D16")
 
 
-# ----------------------------------------------------------------- ball screw train
-def screw_body(bf_out, bk_in, label):
-    """SFU1605 with BK12/BF12 end machining, along local +X from the BF-side tip."""
-    start = bf_out - 10
-    segs = [(10.0, 30.0), (16.0, bk_in - bf_out - 20), (12.0, 30.0), (10.0, 15.0)]
-    x, s = 0.0, None
-    for d, ln in segs:
-        c = _cyl(d, ln, (x, 0, 0), "x")
-        s = c if s is None else s + c
-        x += ln
-    return _finish(s, label, STEEL)
+def bush_housing_body(w, length, height, centre, bore, pitch_w, pitch_l, tap, label):
+    """Custom housing; its top is the original carriage mounting interface."""
+    b = _bounds((-length / 2, length / 2, -w / 2, w / 2, 0, height))
+    b = b - _cyl(bore, length + 2, (-length / 2 - 1, 0, centre), "x")
+    for x in (-pitch_l / 2, pitch_l / 2):
+        for y in (-pitch_w / 2, pitch_w / 2):
+            b = b - _cyl(tap, -8, (x, y, height + 0.01))
+    return _finish(b, label, BLOCK)
+
+
+@model
+def bush_housing_y():
+    return bush_housing_body(63, 60, 30, 15, 24, 53, 40, 5.0, "BushHousing_Y")
+
+
+@model
+def bush_housing_x():
+    return bush_housing_body(44, 50, 30, 15, 24, 32, 36, 4.2, "BushHousing_X")
+
+
+@model
+def bush_housing_z():
+    return bush_housing_body(34, 40, 28, 14, 20, 26, 26, 3.3, "BushHousing_Z")
+
+
+def plain_bush_body(d, od, length, centre, label):
+    b = _cyl(od, length, (-length / 2, 0, centre), "x")
+    b = b - _cyl(d + BUSH_CLEARANCE, length + 2, (-length / 2 - 1, 0, centre), "x")
+    return _finish(b, label, "#d9bb7a")
+
+
+@model
+def plain_bush_20_l60():
+    return plain_bush_body(20, 24, 60, 15, "PlainBush_D20_L60")
+
+
+@model
+def plain_bush_20_l50():
+    return plain_bush_body(20, 24, 50, 15, "PlainBush_D20_L50")
+
+
+@model
+def plain_bush_16_l40():
+    return plain_bush_body(16, 20, 40, 14, "PlainBush_D16_L40")
 
 
 def screw_length(ax):
     return ax["bk_in"] - ax["bf_out"] + 55
 
 
-@model
-def ballscrew_y():
-    return screw_body(**Y_AXIS, label=f"SFU1605_L{screw_length(Y_AXIS):.0f}")
+def threaded_rod_body(ax, label):
+    return _finish(_cyl(ROD_D, screw_length(ax), (0, 0, 0), "x"), label, STEEL)
 
 
 @model
-def ballscrew_x():
-    return screw_body(**X_AXIS, label=f"SFU1605_L{screw_length(X_AXIS):.0f}")
+def threaded_rod_y():
+    return threaded_rod_body(Y_AXIS, "ThreadedRod_M12_Y")
 
 
 @model
-def ballscrew_z():
-    return screw_body(**Z_AXIS, label=f"SFU1605_L{screw_length(Z_AXIS):.0f}")
+def threaded_rod_x():
+    return threaded_rod_body(X_AXIS, "ThreadedRod_M12_X")
 
 
 @model
-def sfu1605_nut():
-    """TBI SFU01605-4: D28, flange 48 x 10 cut to 40 across flats (local Z), L45, 6 x 5.5 on PCD38."""
+def threaded_rod_z():
+    return threaded_rod_body(Z_AXIS, "ThreadedRod_M12_Z")
+
+
+def hex_prism(af, length, start):
+    # Polygon across flats is af, axis local X; angular alignment shared by pockets/nuts.
+    h = bd.extrude(bd.RegularPolygon(af / (3 ** 0.5), 6), length)
+    return h.moved(bd.Location((start, 0, 0), (0, 90, 0)))
+
+
+@model
+def nut_m12():
+    n = hex_prism(19, 10, 0) - _cyl(12, 12, (-1, 0, 0), "x")
+    return _finish(n, "HexNut_M12", "#aa9259")
+
+
+@model
+def jam_nut_m12():
+    n = hex_prism(19, 6, 0) - _cyl(12, 8, (-1, 0, 0), "x")
+    return _finish(n, "JamNut_M12", STEEL)
+
+
+@model
+def threaded_nut_cartridge():
+    """Custom flange cartridge with two captive M12 nuts, no preload claimed.
+
+    Both end pockets open outward for insertion. Small radial M3 set screws
+    retain the nuts (holes shown, screws counted as loose hardware in the BOM).
+    """
     n = _cyl(48, 10, (0, 0, 0), "x")
     for sz in (1, -1):
         n = n - _bounds((-1, 11, -25, 25, min(sz * 20, sz * 25), max(sz * 20, sz * 25)))
     n = n + _cyl(28, 35, (10, 0, 0), "x")
-    n = n - _cyl(16, 47, (-1, 0, 0), "x")
-    for ang in NUT_HOLE_ANGLES:                  # clear of the flats
+    n = n - _cyl(12.5, 47, (-1, 0, 0), "x")
+    for start in (0, 35):
+        n = n - hex_prism(19.2, 10.01, start)
+        n = n - _cyl(2.5, 8, (start + 5, 0, 8))
+    for ang in NUT_HOLE_ANGLES:
         p = bd.Vector(0, 19, 0).rotate(bd.Axis.X, ang)
         n = n - _cyl(5.5, 12, (-1, p.Y, p.Z), "x")
-    n = n - _cyl(5.0, 15, (30, 0, 0))              # M6 oil hole (tap drill) on the body
-    return _finish(n, "SFU1605_Nut", STEEL)
+    return _finish(n, "NutCartridge_M12", "#607d8b")
 
 
-def support_body(L, bore, label):
-    """BK/BF support unit: axis along local X from x=0, base at z=-25 (h=25), H=43.
+def support_body(length, seats, label):
+    """Custom bearing housing: 6001 bearings (12 x 28 x 8), 25 mm axis height.
 
-    Stepped body: base B60 x (H - H1) = 10.5 tall, upper body B1 34 wide; 2 x 6.6 on P46.
+    Covers retain outer races; washers and jam nuts locate the fixed inner races.
+    Floating support has axial seat clearance and no shaft locknuts.
     """
-    s = _bounds((0, L, -30, 30, -25, -25 + 10.5)) + _bounds((0, L, -17, 17, -25, 18))
-    s = s - _cyl(bore, L + 2, (-1, 0, 0), "x")
+    s = _bounds((0, length, -30, 30, -25, -14.5)) + _bounds((0, length, -17, 17, -25, 18))
+    s = s - _cyl(20, length + 2, (-1, 0, 0), "x")
+    for x, ln in seats:
+        s = s - _cyl(28, ln, (x, 0, 0), "x")
     for y in (23, -23):
-        s = s - _cyl(6.6, 12, (L / 2, y, -26))
-    return _finish(s, label, BLACK)
+        s = s - _cyl(6.6, 12, (length / 2, y, -26))
+    for y in (-12, 12):
+        for z in (-12, 12):
+            s = s - _cyl(2.5, length + 2, (-1, y, z), "x")
+    return _finish(s, label, ALU_DARK)
 
 
 @model
-def bk12():
-    return support_body(25, 12, "BK12")
+def rod_fixed_support():
+    return support_body(25, ((0, 8), (17, 8)), "RodSupport_Fixed")
 
 
 @model
-def bf12():
-    return support_body(20, 10, "BF12")
+def rod_float_support():
+    return support_body(20, ((5, 10),), "RodSupport_Floating")
+
+
+@model
+def bearing_6001():
+    b = _cyl(28, 8, (0, 0, 0), "x") - _cyl(12, 10, (-1, 0, 0), "x")
+    return _finish(b, "Bearing_6001_12x28x8", STEEL)
+
+
+@model
+def bearing_cover():
+    p = _bounds((0, 2, -17, 17, -17, 17)) - _cyl(23, 4, (-1, 0, 0), "x")
+    for y in (-12, 12):
+        for z in (-12, 12):
+            p = p - _cyl(3.4, 4, (-1, y, z), "x")
+    return _finish(p, "BearingCover", ALU_DARK)
+
+
+@model
+def bearing_washer():
+    return _finish(_cyl(18, 1, (0, 0, 0), "x") - _cyl(12, 3, (-1, 0, 0), "x"),
+                   "BearingWasher_12x18x1", STEEL)
 
 
 @model
 def support_spacer():
     s = _bounds((0, 40, -50, 50, 0, 10))
     for y in (23, -23):
-        s = s - _cyl(5.0, 12, (20, y, -1))          # M6 tapped, BF12 bolts (6.6 holes)
+        s = s - _cyl(5.0, 12, (20, y, -1))          # M6 tapped, floating support bolts (6.6 holes)
     for a, w in ((10, 40), (10, -40), (35, 20), (35, -20)):
         s = s - _cyl(6.6, 12, (a, w, -1))           # M6 to profile slot (Y: a=10, X: w=+-20)
     return _finish(s, "SupportSpacer", ALU_DARK)
@@ -329,24 +409,24 @@ def support_spacer():
 
 @model
 def motor_bracket():
-    """Base 80x80x10 carries BK12 on its top; 8 mm motor plate at the far end. Axis 35 above base."""
+    """Base carries custom fixed support; 8 mm motor plate, axis 35 above base."""
     b = _bounds((0, 80, -50, 50, 0, 10)) + _bounds((72, 80, -50, 50, 0, 70))
     b = b - _cyl(38.5, 10, (71, 0, 35), "x")
     for sy in (1, -1):
         for sz in (1, -1):
             b = b - _cyl(5.5, 10, (71, sy * 23.57, 35 + sz * 23.57), "x")
     for y in (23, -23):
-        b = b - _cyl(5.0, 12, (22.5, y, -1))        # M6 tapped, BK12 bolts (6.6 holes)
+        b = b - _cyl(5.0, 12, (22.5, y, -1))        # M6 tapped, fixed support bolts (6.6 holes)
     for a, w in ((33, 40), (33, -40), (50, 20), (50, -20), (62, 20), (62, -20)):
         b = b - _cyl(6.6, 12, (a, w, -1))           # M6 to profile slot (Y: a=33, X: w=+-20)
     return _finish(b, "MotorBracket", ALU_DARK)
 
 
 @model
-def jaw_coupler_8x10():
+def jaw_coupler_8x12():
     c = _cyl(25, 30, (0, 0, 0), "x")
-    c = c - _cyl(10, 16, (-1, 0, 0), "x") - _cyl(8, 13, (18, 0, 0), "x")
-    return _finish(c, "JawCoupler_D25L30_8x10", "#c9a227")
+    c = c - _cyl(12, 17, (-1, 0, 0), "x") - _cyl(8, 16, (15, 0, 0), "x")
+    return _finish(c, "JawCoupler_D25L30_8x12", "#c9a227")
 
 
 @model
@@ -461,7 +541,7 @@ def x_carriage_plate():
         for zr in X_RAIL_Z:
             for dx in (18, -18):
                 for dz in (16, -16):
-                    p = p - _cyl(5.5, -XP_T - 2, (x0 + dx, 1, zr - 300 + dz), "y")   # M5 to HGH20CA,
+                    p = p - _cyl(5.5, -XP_T - 2, (x0 + dx, 1, zr - 300 + dz), "y")   # M5 to X bush housing,
                     p = p - _cyl(9.5, M5_CBORE + 1, (x0 + dx, -XP_T - 1, zr - 300 + dz), "y")  # head flush
     for x in (-15, 15):
         for z in (-18, 18):
@@ -486,7 +566,7 @@ def z_plate():
 
 @model
 def z_riser():
-    """Front (y=0) carries two HGH15CA, back (y=40) sits on the X carriage plate.
+    """Front (y=0) carries two custom Z bush housings, back (y=40) sits on the X carriage plate.
 
     Assembly: blocks onto the riser with M4 from its back (heads counterbored),
     then the riser onto the plate with M6 from the plate's back.
@@ -623,7 +703,7 @@ def fasteners(P):
         for a in NUT_HOLE_ANGLES:
             u, v = 19 * math.cos(math.radians(a)), 19 * math.sin(math.radians(a))
             joints.append((f"{tag}_Nut", "ISO4762_M5x20", (0, u, v), NX, f"{tag}_NutBlock"))
-        for sup, length, base in (("BK12", 25, "MotorBracket"), ("BF12", 20, "Spacer")):
+        for sup, length, base in (("FixedSupport", 25, "MotorBracket"), ("FloatSupport", 20, "Spacer")):
             for y in (23, -23):
                 joints.append((f"{tag}_{sup}", "ISO4762_M6x20", (length / 2, y, -25 + 10.5), Z,
                                f"{tag}_{base}"))
@@ -661,12 +741,16 @@ PART_MODELS = {
     "Profile_4080_L750": "profile_4080_l750", "Profile_4080_L560": "profile_4080_l560",
     "Profile_8080_L235": "profile_8080_l235", "Profile_80160_L640": "profile_80160_l640",
     "GantrySidePlate_12": "gantry_side_plate",
-    "HGR20_L690": "hgr20_l690", "HGR20_L540": "hgr20_l540", "HGR15_L300": "hgr15_l300",
-    "HGW20CC": "hgw20cc", "HGH20CA": "hgh20ca", "HGH15CA": "hgh15ca",
-    "SFU1605_Y": "ballscrew_y", "SFU1605_X": "ballscrew_x", "SFU1605_Z": "ballscrew_z",
-    "SFU1605_Nut": "sfu1605_nut", "BK12": "bk12", "BF12": "bf12",
+    "Shaft_D20_L690": "shaft_20_l690", "Shaft_D20_L540": "shaft_20_l540", "Shaft_D16_L300": "shaft_16_l300",
+    "ShaftClamp_D20": "shaft_clamp_20", "ShaftClamp_D16": "shaft_clamp_16",
+    "BushHousing_Y": "bush_housing_y", "BushHousing_X": "bush_housing_x", "BushHousing_Z": "bush_housing_z",
+    "PlainBush_D20_L60": "plain_bush_20_l60", "PlainBush_D20_L50": "plain_bush_20_l50", "PlainBush_D16_L40": "plain_bush_16_l40",
+    "ThreadedRod_M12_Y": "threaded_rod_y", "ThreadedRod_M12_X": "threaded_rod_x", "ThreadedRod_M12_Z": "threaded_rod_z",
+    "NutCartridge_M12": "threaded_nut_cartridge", "HexNut_M12": "nut_m12", "JamNut_M12": "jam_nut_m12",
+    "RodSupport_Fixed": "rod_fixed_support", "RodSupport_Floating": "rod_float_support",
+    "Bearing_6001": "bearing_6001", "BearingCover": "bearing_cover", "BearingWasher": "bearing_washer",
     "SupportSpacer": "support_spacer", "MotorBracket": "motor_bracket",
-    "JawCoupler_8x10": "jaw_coupler_8x10", "NEMA23_CL": "nema23_closed_loop",
+    "JawCoupler_8x12": "jaw_coupler_8x12", "NEMA23_CL": "nema23_closed_loop",
     "TablePlate": "table_plate", "YNutBlock": "y_nut_block", "XNutBlock": "x_nut_block",
     "ZNutBlock": "z_nut_block", "XCarriagePlate": "x_carriage_plate", "ZPlate": "z_plate",
     "ZCarriageRiser": "z_riser", "SpindleClamp": "spindle_clamp", "Spindle_1k5W": "spindle_1k5w",
@@ -691,15 +775,37 @@ def axis_train(tag, ax, a_dir, up, axis_pt):
         return tuple(p[i] - up[i] * (35 - h) for i in range(3))
 
     bf, bk = ax["bf_out"], ax["bk_in"]
-    return [
+    parts = [
         ("SupportSpacer", f"{tag}_Spacer", mount(bf - 10, 0), a_dir, up),
-        ("BF12", f"{tag}_BF12", axis_pt(bf), a_dir, up),
+        ("RodSupport_Floating", f"{tag}_FloatSupport", axis_pt(bf), a_dir, up),
         ("MotorBracket", f"{tag}_MotorBracket", mount(bk - 10, 0), a_dir, up),
-        ("BK12", f"{tag}_BK12", axis_pt(bk), a_dir, up),
-        ("JawCoupler_8x10", f"{tag}_Coupler", axis_pt(bk + 31), a_dir, up),
+        ("RodSupport_Fixed", f"{tag}_FixedSupport", axis_pt(bk), a_dir, up),
+        ("JawCoupler_8x12", f"{tag}_Coupler", axis_pt(bk + 34), a_dir, up),
         ("NEMA23_CL", f"{tag}_Motor", axis_pt(bk + 70), a_dir, up),
-        (f"SFU1605_{tag}", f"{tag}_Screw", axis_pt(bf - 10), a_dir, up),
+        (f"ThreadedRod_M12_{tag}", f"{tag}_Screw", axis_pt(bf - 10), a_dir, up),
     ]
+    for k, u in enumerate((bf + 6, bk, bk + 17)):
+        parts.append(("Bearing_6001", f"{tag}_Bearing_{k + 1}", axis_pt(u), a_dir, up))
+    for k, u in enumerate((bk - 2, bk + 25)):
+        parts.append(("BearingCover", f"{tag}_BearingCover_{k + 1}", axis_pt(u), a_dir, up))
+    for k, u in enumerate((bk - 1, bk + 25)):
+        parts.append(("BearingWasher", f"{tag}_BearingWasher_{k + 1}", axis_pt(u), a_dir, up))
+    for k, u in enumerate((bk - 7, bk + 26)):
+        parts.append(("JamNut_M12", f"{tag}_JamNut_{k + 1}", axis_pt(u), a_dir, up))
+    return parts
+
+
+def guide_parts(tag, suffix, shaft, housing, bush, origin, x_dir, z_dir, offsets):
+    length, d, height, clamp_len, carriage_len = GUIDE_SPECS[tag]
+    parts = [(shaft, f"{tag}_Rail_{suffix}", origin, x_dir, z_dir)]
+    clamp = "ShaftClamp_D16" if tag == "Z" else "ShaftClamp_D20"
+    for k, u in enumerate((-length / 2 + clamp_len / 2, length / 2 - clamp_len / 2)):
+        o = tuple(origin[i] + u * x_dir[i] for i in range(3))
+        parts.append((clamp, f"{tag}_GuideClamp_{suffix}{k + 1}", o, x_dir, z_dir))
+    for inst, o in offsets:
+        parts.append((housing, inst, o, x_dir, z_dir))
+        parts.append((bush, inst.replace("Carriage", "Bush"), o, x_dir, z_dir))
+    return parts
 
 
 def placements(table_y=TABLE_Y, carriage_x=CARRIAGE_X, z_up=Z_UP):
@@ -728,37 +834,46 @@ def core_placements(table_y=TABLE_Y, carriage_x=CARRIAGE_X, z_up=Z_UP):
     # Y axis
     for s in (-1, 1):
         side = "L" if s < 0 else "R"
-        P.append(("HGR20_L690", f"Y_Rail_{side}", (s * RAILBEAM_X, 0, 120), Y, Z))
-        for k, dy in enumerate((-Y_CARRIAGE_Y, Y_CARRIAGE_Y)):
-            P.append(("HGW20CC", f"Y_Carriage_{side}{k + 1}", (s * RAILBEAM_X, c + dy, 120), Y, Z))
+        P += guide_parts("Y", side, "Shaft_D20_L690", "BushHousing_Y", "PlainBush_D20_L60",
+                         (s * RAILBEAM_X, 0, 120), Y, Z,
+                         [(f"Y_Carriage_{side}{k + 1}", (s * RAILBEAM_X, c + dy, 120))
+                          for k, dy in enumerate((-Y_CARRIAGE_Y, Y_CARRIAGE_Y))])
     P.append(("TablePlate", "Y_Table", (0, c, 150), X, Z))
     P.append(("Spoilboard", "Y_Spoilboard", (0, c, 165), X, Z))
     P.append(("YNutBlock", "Y_NutBlock", (0, c, 115), X, Z))
-    P.append(("SFU1605_Nut", "Y_Nut", (0, c - 35, 115), Y, Z))
+    P.append(("NutCartridge_M12", "Y_Nut", (0, c - 35, 115), Y, Z))
     P += axis_train("Y", Y_AXIS, Y, Z, lambda u: (0, u, 115))
     # X axis
     for k, zr in enumerate(X_RAIL_Z):
-        P.append(("HGR20_L540", f"X_Rail_{k + 1}", (0, BEAM_FRONT, zr), X, NY))
-        for j, dx in enumerate((-CARRIAGE_PITCH, CARRIAGE_PITCH)):
-            P.append(("HGH20CA", f"X_Carriage_{k + 1}{j + 1}", (xc + dx, BEAM_FRONT, zr), X, NY))
+        P += guide_parts("X", str(k + 1), "Shaft_D20_L540", "BushHousing_X", "PlainBush_D20_L50",
+                         (0, BEAM_FRONT, zr), X, NY,
+                         [(f"X_Carriage_{k + 1}{j + 1}", (xc + dx, BEAM_FRONT, zr))
+                          for j, dx in enumerate((-CARRIAGE_PITCH, CARRIAGE_PITCH))])
     P.append(("XCarriagePlate", "X_CarriagePlate", (xc, XP_BACK, 300), X, Z))
     P.append(("XNutBlock", "X_NutBlock", (xc, GANTRY_Y, 510), X, Z))
-    P.append(("SFU1605_Nut", "X_Nut", (xc - 35, GANTRY_Y, 510), X, Z))
+    P.append(("NutCartridge_M12", "X_Nut", (xc - 35, GANTRY_Y, 510), X, Z))
     P += axis_train("X", X_AXIS, X, Z, lambda u: (u, GANTRY_Y, 510))
     # Z axis: fixed parts move with the X carriage (offset xc in X)
     P += axis_train("Z", Z_AXIS, Z, NY, lambda u: (xc, Z_SCREW_Y, u))
     for s in (-1, 1):
         side = "L" if s < 0 else "R"
         P.append(("ZCarriageRiser", f"Z_Riser_{side}", (xc + s * Z_RAIL_X, RISER_FRONT, Z_RISER_Z0), X, Z))
-        for k, zc in enumerate(Z_CARRIAGE_Z):
-            P.append(("HGH15CA", f"Z_Carriage_{side}{k + 1}", (xc + s * Z_RAIL_X, ZP_BACK, zc), Z, Y))
-        P.append(("HGR15_L300", f"Z_Rail_{side}", (xc + s * Z_RAIL_X, ZP_BACK, 340 + ZS + dz), Z, Y))
+        P += guide_parts("Z", side, "Shaft_D16_L300", "BushHousing_Z", "PlainBush_D16_L40",
+                         (xc + s * Z_RAIL_X, ZP_BACK, 340 + ZS + dz), Z, Y,
+                         [(f"Z_Carriage_{side}{k + 1}", (xc + s * Z_RAIL_X, ZP_BACK, zc))
+                          for k, zc in enumerate(Z_CARRIAGE_Z)])
     P.append(("ZPlate", "Z_Plate", (xc, ZP_BACK, 190 + ZS + dz), X, Z))
     P.append(("ZNutBlock", "Z_NutBlock", (xc, Z_SCREW_Y, 400 + ZS + dz), X, Z))
-    P.append(("SFU1605_Nut", "Z_Nut", (xc, Z_SCREW_Y, 425 + ZS + dz), (0, 0, -1), Y))
+    P.append(("NutCartridge_M12", "Z_Nut", (xc, Z_SCREW_Y, 425 + ZS + dz), (0, 0, -1), Y))
     for k, zc in enumerate(SPINDLE_CLAMP_Z):
         P.append(("SpindleClamp", f"Z_SpindleClamp_{k + 1}", (xc, 0, zc + dz), X, Z))
     P.append(("Spindle_1k5W", "Z_Spindle", (xc, 0, 205 + dz), X, Z))
+    # Both captive nuts travel with their cartridge; neither is a ball nut.
+    for part, inst, origin, x_dir, z_dir in list(P):
+        if part == "NutCartridge_M12":
+            for k, u in enumerate((0, 35)):
+                o = tuple(origin[i] + u * x_dir[i] for i in range(3))
+                P.append(("HexNut_M12", f"{inst}_Hex{k + 1}", o, x_dir, z_dir))
     return P
 
 
@@ -774,7 +889,7 @@ def cnc_router():
         s = shapes[part].moved(location(origin, x_dir, z_dir))
         s.label = inst
         children.append(s)
-    asm = bd.Compound(children=children, label="CNC_Router_300")
+    asm = bd.Compound(children=children, label="CNC_Router_Budget_300")
     bb = asm.bounding_box()
     assert bb.min.Z > -0.01, bb.min.Z
     return asm

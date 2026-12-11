@@ -5,7 +5,7 @@ Attribute VB_Name = "BuildCNC"
 '   1. converts each parts\<Part>.STEP into output\parts\<Part>.SLDPRT and assigns
 '      its material from the CSV. An existing SLDPRT is left untouched.
 '   2. builds the sub-assemblies CNC_Frame, CNC_Table, CNC_XCarriage, CNC_ZSlide
-'      and the top assembly CNC_Router_300 in output\, every component fixed in place.
+'      and the top assembly CNC_Router_Budget_300 in output\, every component fixed in place.
 '
 ' Use: copy the whole sw\ folder to the Windows PC (BuildCNC.bas, parts\, output\).
 '   Tools > Macro > New, save as BuildCNC.swp inside that sw\ folder,
@@ -15,7 +15,7 @@ Attribute VB_Name = "BuildCNC"
 '   "Import multiple bodies as parts" so each STEP opens as one part.
 '
 ' Running it again replaces the SLDASM files and keeps the SLDPRT files.
-' To float a moving group for mates: open CNC_Router_300, right-click the
+' To float a moving group for mates: open CNC_Router_Budget_300, right-click the
 ' sub-assembly (CNC_Table, CNC_XCarriage, CNC_ZSlide) > Float.
 Option Explicit
 

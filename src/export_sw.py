@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["cad[build123d]"]
+# dependencies = []
 # ///
 """Export the CNC router for SolidWorks.
 
@@ -19,16 +19,17 @@ import csv
 from collections import Counter
 from pathlib import Path
 
+import build123d as bd  # declares the CAD kernel integration for cad run
 import cnc_router as m
 
 ROOT = Path(__file__).resolve().parent.parent / "sw"
-TOP = "CNC_Router_300"
+TOP = "CNC_Router_Budget_300"
 
 # sub-assembly per instance name prefix; first match wins, the rest go to the frame
 GROUPS = [
-    ("CNC_ZSlide", ("Z_Rail", "Z_Plate", "Z_NutBlock", "Z_Nut", "Z_SpindleClamp", "Z_Spindle")),
-    ("CNC_XCarriage", ("X_Carriage", "X_CarriagePlate", "X_NutBlock", "X_Nut", "Z_")),
-    ("CNC_Table", ("Y_Carriage", "Y_Table", "Y_NutBlock", "Y_Nut", "Y_Spoilboard")),
+    ("CNC_ZSlide", ("Z_Rail", "Z_GuideClamp", "Z_Plate", "Z_NutBlock", "Z_Nut", "Z_SpindleClamp", "Z_Spindle")),
+    ("CNC_XCarriage", ("X_Carriage", "X_Bush", "X_CarriagePlate", "X_NutBlock", "X_Nut", "Z_")),
+    ("CNC_Table", ("Y_Carriage", "Y_Bush", "Y_Table", "Y_NutBlock", "Y_Nut", "Y_Spoilboard")),
 ]
 FRAME = "CNC_Frame"
 SUBS = [FRAME, "CNC_Table", "CNC_XCarriage", "CNC_ZSlide"]
@@ -41,21 +42,31 @@ INFO = {   # part -> (description, SolidWorks material or "" for purchased assem
     "Profile_8080_L235": ("MISUMI HFS8-8080-235 (gantry uprights)", AL),
     "Profile_80160_L640": ("MISUMI HFS8-80160-640 (gantry beam)", AL),
     "GantrySidePlate_12": ("6061 plate 12 mm, 160x475, gantry side", AL),
-    "HGR20_L690": ("HIWIN HGR20 rail L690 (Y)", STEEL),
-    "HGR20_L540": ("HIWIN HGR20 rail L540 (X)", STEEL),
-    "HGR15_L300": ("HIWIN HGR15 rail L300 (Z)", STEEL),
-    "HGW20CC": ("HIWIN HGW20CC flanged block (Y)", STEEL),
-    "HGH20CA": ("HIWIN HGH20CA block (X)", STEEL),
-    "HGH15CA": ("HIWIN HGH15CA block (Z)", STEEL),
-    "SFU1605_Y": ("Ball screw SFU1605 (TBI SFU01605-4), BK12/BF12 ends (Y)", STEEL),
-    "SFU1605_X": ("Ball screw SFU1605 C7, BK12/BF12 ends (X)", STEEL),
-    "SFU1605_Z": ("Ball screw SFU1605 C7, BK12/BF12 ends (Z)", STEEL),
-    "SFU1605_Nut": ("TBI SFU01605-4 ball nut, flange D48 flats 40, L45", STEEL),
-    "BK12": ("BK12 fixed-side support unit (dims NOT verified)", STEEL),
-    "BF12": ("BF12 floating-side support unit", STEEL),
-    "SupportSpacer": ("6061 plate 10 mm, 40x100, BF12 spacer", AL),
-    "MotorBracket": ("6061 machined L bracket, BK12 + NEMA23", AL),
-    "JawCoupler_8x10": ("Jaw coupler D25 L30, 8 mm x 10 mm", ""),
+    "Shaft_D20_L690": ("Smooth steel shaft D20 x 690 (Y); end supported", STEEL),
+    "Shaft_D20_L540": ("Smooth steel shaft D20 x 540 (X); end supported", STEEL),
+    "Shaft_D16_L300": ("Smooth steel shaft D16 x 300 (Z); end supported", STEEL),
+    "ShaftClamp_D20": ("Custom split D20 end clamp; 20 long; M4 mount / M3 clamp", AL),
+    "ShaftClamp_D16": ("Custom split D16 end clamp; 20 long; M4 mount / M3 clamp", AL),
+    "BushHousing_Y": ("Custom Y plain-bush housing; 63x60x30; bore D24", AL),
+    "BushHousing_X": ("Custom X plain-bush housing; 44x50x30; bore D24", AL),
+    "BushHousing_Z": ("Custom Z plain-bush housing; 34x40x28; bore D20", AL),
+    "PlainBush_D20_L60": ("Custom plain bush OD24 / running ID20.15 x 60 (Y); polymer fit TBD", ""),
+    "PlainBush_D20_L50": ("Custom plain bush OD24 / running ID20.15 x 50 (X); polymer fit TBD", ""),
+    "PlainBush_D16_L40": ("Custom plain bush OD20 / running ID16.15 x 40 (Z); polymer fit TBD", ""),
+    "ThreadedRod_M12_Y": (f"M12x1.75 threaded rod L{m.screw_length(m.Y_AXIS):.0f} (Y); nominal envelope", STEEL),
+    "ThreadedRod_M12_X": (f"M12x1.75 threaded rod L{m.screw_length(m.X_AXIS):.0f} (X); nominal envelope", STEEL),
+    "ThreadedRod_M12_Z": (f"M12x1.75 threaded rod L{m.screw_length(m.Z_AXIS):.0f} (Z); nominal envelope", STEEL),
+    "NutCartridge_M12": ("Custom flange cartridge for two captive M12 hex nuts; no preload", ""),
+    "HexNut_M12": ("M12x1.75 hex nut; AF19; thickness 10", STEEL),
+    "JamNut_M12": ("M12x1.75 thin jam nut; AF19; thickness 6", STEEL),
+    "RodSupport_Fixed": ("Custom fixed bearing housing; two 6001 bearings; 25 long", AL),
+    "RodSupport_Floating": ("Custom floating bearing housing; one 6001 with 2 mm axial seat clearance", AL),
+    "Bearing_6001": ("6001 deep-groove bearing 12x28x8; fit/load rating to verify", STEEL),
+    "BearingCover": ("Custom fixed-support outer-race cover; 34x34x2; M3 holes", AL),
+    "BearingWasher": ("Inner-race washer 12x18x1", STEEL),
+    "SupportSpacer": ("6061 plate 10 mm, 40x100, floating bearing support spacer", AL),
+    "MotorBracket": ("6061 machined L bracket, custom fixed support + NEMA23", AL),
+    "JawCoupler_8x12": ("Jaw coupler D25 L30, 8 mm x 12 mm", ""),
     "NEMA23_CL": ("NEMA23 closed-loop 2.2 Nm, 8 mm shaft + CL57T driver", ""),
     "TablePlate": ("6061 plate 15 mm, 380x380, M6 grid 50 mm", AL),
     "YNutBlock": ("6061 nut block, Y", AL),
@@ -75,6 +86,21 @@ INFO = {   # part -> (description, SolidWorks material or "" for purchased assem
     "ISO4762_M6x25": ("Socket head cap screw ISO 4762 M6x25 12.9", "Alloy Steel"),
     "ISO4762_M8x30": ("Socket head cap screw ISO 4762 M8x30 12.9", "Alloy Steel"),
 }
+
+
+BOM_MATERIALS = {
+    "PlainBush_D20_L60": "Polymer (grade and fit TBD)",
+    "PlainBush_D20_L50": "Polymer (grade and fit TBD)",
+    "PlainBush_D16_L40": "Polymer (grade and fit TBD)",
+    "NutCartridge_M12": "Prototype material TBD",
+}
+
+LOOSE_HARDWARE = [
+    ("ClampScrew_M3", 12, "M3 shaft clamp screws with nuts; length chosen after clamp fabrication", "purchased"),
+    ("GuideMount_M4", 24, "M4 end-clamp mounting screws and matching anchors; length/anchors TBD", "purchased"),
+    ("CoverScrew_M3x8", 24, "M3x8 bearing-cover screws (four per cover)", "purchased"),
+    ("NutRetainer_M3", 6, "M3 radial nut-retainer set screws; length/fit TBD", "purchased"),
+]
 
 
 def group_of(inst):
@@ -125,7 +151,8 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(("Part", "Qty", "Description", "Material"))
         for part in m.PART_MODELS:
-            w.writerow((part, count[part], INFO[part][0], INFO[part][1] or "purchased"))
+            w.writerow((part, count[part], INFO[part][0], BOM_MATERIALS.get(part, INFO[part][1] or "purchased")))
+        w.writerows(LOOSE_HARDWARE)
     print(f"BOM -> {ROOT / 'BOM.csv'}")
 
 

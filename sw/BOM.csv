@@ -4,21 +4,31 @@ Profile_4080_L560,4,MISUMI HFS8-4080-560 (base cross members),6061-T6 (SS)
 Profile_8080_L235,2,MISUMI HFS8-8080-235 (gantry uprights),6061-T6 (SS)
 Profile_80160_L640,1,MISUMI HFS8-80160-640 (gantry beam),6061-T6 (SS)
 GantrySidePlate_12,2,"6061 plate 12 mm, 160x475, gantry side",6061-T6 (SS)
-HGR20_L690,2,HIWIN HGR20 rail L690 (Y),Plain Carbon Steel
-HGR20_L540,2,HIWIN HGR20 rail L540 (X),Plain Carbon Steel
-HGR15_L300,2,HIWIN HGR15 rail L300 (Z),Plain Carbon Steel
-HGW20CC,4,HIWIN HGW20CC flanged block (Y),Plain Carbon Steel
-HGH20CA,4,HIWIN HGH20CA block (X),Plain Carbon Steel
-HGH15CA,4,HIWIN HGH15CA block (Z),Plain Carbon Steel
-SFU1605_Y,1,"Ball screw SFU1605 (TBI SFU01605-4), BK12/BF12 ends (Y)",Plain Carbon Steel
-SFU1605_X,1,"Ball screw SFU1605 C7, BK12/BF12 ends (X)",Plain Carbon Steel
-SFU1605_Z,1,"Ball screw SFU1605 C7, BK12/BF12 ends (Z)",Plain Carbon Steel
-SFU1605_Nut,3,"TBI SFU01605-4 ball nut, flange D48 flats 40, L45",Plain Carbon Steel
-BK12,3,BK12 fixed-side support unit (dims NOT verified),Plain Carbon Steel
-BF12,3,BF12 floating-side support unit,Plain Carbon Steel
-SupportSpacer,3,"6061 plate 10 mm, 40x100, BF12 spacer",6061-T6 (SS)
-MotorBracket,3,"6061 machined L bracket, BK12 + NEMA23",6061-T6 (SS)
-JawCoupler_8x10,3,"Jaw coupler D25 L30, 8 mm x 10 mm",purchased
+Shaft_D20_L690,2,Smooth steel shaft D20 x 690 (Y); end supported,Plain Carbon Steel
+Shaft_D20_L540,2,Smooth steel shaft D20 x 540 (X); end supported,Plain Carbon Steel
+Shaft_D16_L300,2,Smooth steel shaft D16 x 300 (Z); end supported,Plain Carbon Steel
+ShaftClamp_D20,8,Custom split D20 end clamp; 20 long; M4 mount / M3 clamp,6061-T6 (SS)
+ShaftClamp_D16,4,Custom split D16 end clamp; 20 long; M4 mount / M3 clamp,6061-T6 (SS)
+BushHousing_Y,4,Custom Y plain-bush housing; 63x60x30; bore D24,6061-T6 (SS)
+BushHousing_X,4,Custom X plain-bush housing; 44x50x30; bore D24,6061-T6 (SS)
+BushHousing_Z,4,Custom Z plain-bush housing; 34x40x28; bore D20,6061-T6 (SS)
+PlainBush_D20_L60,4,Custom plain bush OD24 / running ID20.15 x 60 (Y); polymer fit TBD,Polymer (grade and fit TBD)
+PlainBush_D20_L50,4,Custom plain bush OD24 / running ID20.15 x 50 (X); polymer fit TBD,Polymer (grade and fit TBD)
+PlainBush_D16_L40,4,Custom plain bush OD20 / running ID16.15 x 40 (Z); polymer fit TBD,Polymer (grade and fit TBD)
+ThreadedRod_M12_Y,1,M12x1.75 threaded rod L742 (Y); nominal envelope,Plain Carbon Steel
+ThreadedRod_M12_X,1,M12x1.75 threaded rod L640 (X); nominal envelope,Plain Carbon Steel
+ThreadedRod_M12_Z,1,M12x1.75 threaded rod L250 (Z); nominal envelope,Plain Carbon Steel
+NutCartridge_M12,3,Custom flange cartridge for two captive M12 hex nuts; no preload,Prototype material TBD
+HexNut_M12,6,M12x1.75 hex nut; AF19; thickness 10,Plain Carbon Steel
+JamNut_M12,6,M12x1.75 thin jam nut; AF19; thickness 6,Plain Carbon Steel
+RodSupport_Fixed,3,Custom fixed bearing housing; two 6001 bearings; 25 long,6061-T6 (SS)
+RodSupport_Floating,3,Custom floating bearing housing; one 6001 with 2 mm axial seat clearance,6061-T6 (SS)
+Bearing_6001,9,6001 deep-groove bearing 12x28x8; fit/load rating to verify,Plain Carbon Steel
+BearingCover,6,Custom fixed-support outer-race cover; 34x34x2; M3 holes,6061-T6 (SS)
+BearingWasher,6,Inner-race washer 12x18x1,Plain Carbon Steel
+SupportSpacer,3,"6061 plate 10 mm, 40x100, floating bearing support spacer",6061-T6 (SS)
+MotorBracket,3,"6061 machined L bracket, custom fixed support + NEMA23",6061-T6 (SS)
+JawCoupler_8x12,3,"Jaw coupler D25 L30, 8 mm x 12 mm",purchased
 NEMA23_CL,3,"NEMA23 closed-loop 2.2 Nm, 8 mm shaft + CL57T driver",purchased
 TablePlate,1,"6061 plate 15 mm, 380x380, M6 grid 50 mm",6061-T6 (SS)
 YNutBlock,1,"6061 nut block, Y",6061-T6 (SS)
@@ -37,3 +47,7 @@ ISO4762_M6x20,41,Socket head cap screw ISO 4762 M6x20 12.9,Alloy Steel
 ISO4762_M6x30,14,Socket head cap screw ISO 4762 M6x30 12.9,Alloy Steel
 ISO4762_M6x60,4,Socket head cap screw ISO 4762 M6x60 12.9,Alloy Steel
 ISO4762_M8x30,16,Socket head cap screw ISO 4762 M8x30 12.9,Alloy Steel
+ClampScrew_M3,12,M3 shaft clamp screws with nuts; length chosen after clamp fabrication,purchased
+GuideMount_M4,24,M4 end-clamp mounting screws and matching anchors; length/anchors TBD,purchased
+CoverScrew_M3x8,24,M3x8 bearing-cover screws (four per cover),purchased
+NutRetainer_M3,6,M3 radial nut-retainer set screws; length/fit TBD,purchased
